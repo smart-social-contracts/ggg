@@ -221,7 +221,7 @@ Every domain uses the same conventions:
 | Date | A day in the realm's time zone, written YYYY-MM-DD. Something due on a date is due until the end of that day, and a range of dates includes its first and last day. Days the law names, such as birth dates and due dates, are dates; moments the GOS records are times. |
 | Legal periods | Deadlines and terms in legislation are counted in days, working days, months or years, never in nanoseconds. A working day is neither a weekend nor a holiday in the realm's calendar. Spain, for example, counts most deadlines in working days, and Germany in calendar days. |
 | Shares and rates | Hundred-millionths: 100 % is 100 000 000. A share is at most 100 %; a tax rate may be higher. |
-| Money | A whole number in the token's smallest unit, such as cents. |
+| Money | A whole number in the token's smallest unit (a satoshi for BTC, a millionth for USDC, a wei for ETH, a cent for a euro), at most 2^128 − 1, whatever the token. In JSON it is a string of digits. Money computed from a share or a rate is rounded to the token's rounding unit, the decimals legislation counts it in, an exact half away from zero. |
 | Area | Square metres. |
 | Ids | Entities are named by text ids, users by their Internet Computer principal. A reference to an entity that can be of several kinds carries its kind and id. |
 | Open data | Where GGG leaves a shape open, such as the facts that legislation reads, it uses one generic value type. |
