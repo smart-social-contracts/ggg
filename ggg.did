@@ -30,10 +30,13 @@ type Period = record { count : nat; unit : PeriodUnit };
 // Rate, for tax rates and coefficients, may be higher, as legislation sometimes sets them above 100 %.
 type Ratio = nat;
 type Rate = nat;
-// Money in the token's smallest unit (Token.decimals). Money computed from a Ratio is rounded to the
-// nearest cent, an exact half away from zero.
+// Money in the token's smallest unit (Token.decimals): a satoshi for BTC, a millionth for USDC, a wei for ETH, a
+// cent for a euro. At most 2^128 - 1; more is InvalidArgument. Where an implementation carries it in JSON, it is a
+// string of digits, since a JSON number above 2^53 loses digits in a browser. Money computed from a Ratio or a
+// Rate is rounded to the token's rounding unit (Token.rounding), an exact half away from zero.
 type Money = nat;
-// Money that may be negative, such as a discount line of an invoice. Rounded as Money is.
+// Money that may be negative, such as a discount line of an invoice: from -(2^128 - 1) to 2^128 - 1. Rounded as
+// Money is.
 type SignedMoney = int;
 // An area in square metres.
 type Area = nat;
@@ -462,6 +465,10 @@ type Token = record {
   indexer : opt principal;
   decimals : nat8;
   fee : Money;
+  // The decimals legislation counts this token in, at most `decimals`: 2 for a euro stablecoin billed in cents.
+  // Money computed from a Ratio or a Rate is rounded to 10^(decimals - rounding) smallest units. Null: to the
+  // smallest unit.
+  rounding : opt nat8;
 };
 
 type NFTToken = record {
@@ -1021,6 +1028,8 @@ type Realm = record {
   treasury : opt text;
   accounting_currency : opt text;
   accounting_currency_decimals : opt nat8;
+  // The accounting currency's Token.rounding.
+  accounting_currency_rounding : opt nat8;
   is_quarter : bool;
   is_capital : bool;
   federation_realm_id : opt text;
@@ -1736,6 +1745,8 @@ type TokenRegisterArgs = record {
   indexer : opt principal;
   decimals : opt nat8;
   fee : opt nat;
+  // Token.rounding; more than the token's decimals is InvalidArgument.
+  rounding : opt nat8;
 };
 type NFTTokenRegisterArgs = record {
   symbol : text;
@@ -2388,7 +2399,11 @@ type RealmConfigureArgs = record {
   timezone : opt text;
 };
 type BrandingArgs = record { logo_url : opt text; background_image_url : opt text };
-type TokensArgs = record { accounting_currency : opt text; accounting_currency_decimals : opt nat8 };
+type TokensArgs = record {
+  accounting_currency : opt text;
+  accounting_currency_decimals : opt nat8;
+  accounting_currency_rounding : opt nat8;
+};
 type TrustPolicyArgs = record {
   require_marketplace_approval : opt bool;
   trusted_approvers : opt vec text;
