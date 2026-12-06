@@ -38,8 +38,8 @@ One part of [the GGG model](../README.md#the-model).
 | `proposal_vote` | `proposal.vote` | delegable | `{proposal: "P-7", choice: "yes", on_behalf_of: "alice"}` → `V-31` |
 | `proposal_open`, `proposal_finalize`, `proposal_execute` | `proposal.manage` | delegable | After the deadline: 412 yes, 120 no, quorum met → `accepted`; execute pays BuildCo. The Council's 15 yes, 15 no and 3 abstentions are a tie: finalizing opens its second vote |
 | `proposal_stop` | `proposal.manage` | governed, delegable | `P-12`, scoped to Infrastructure, is scheduled for 1 Dec; under Infrastructure's policy a vote (`P-15`) calls `proposal_stop` on it and it ends `withdrawn` |
-| `proposal_get`, `proposal_list` | `realm.data_view` | read, delegable | Open proposals in quarter North; the proposals tagged `district-2` or `district-3` |
-| `proposal_linked_from` | `realm.data_view` | read, delegable | The proposals that link to `P-7`: `P-9` replaces it, `P-11` and `P-12` relate to it |
+| `proposal_get`, `proposal_list` (a proposal and its tally for anyone, signed in or not; who voted how for a member) | — (public); `realm.data_view` for who voted how | read, delegable | Open proposals in quarter North; the proposals tagged `district-2` or `district-3`. A visitor reads `P-7` and its 412 yes and 120 no; Alice also reads that Bob voted yes |
+| `proposal_linked_from` | — (public) | read, delegable | The proposals that link to `P-7`: `P-9` replaces it, `P-11` and `P-12` relate to it |
 | `mandate_create`, `mandate_revoke` | `mandate.create` | governed, delegable | Grant Infrastructure the road-works mandate (via `P-4`) |
 | `mandate_assign_executor` | `mandate.assign_executor` | governed, delegable | Make Infrastructure the mandate's executor |
 | `contract_create` | `contract.create_under_mandate` | confirm | Sign `C-9` with BuildCo under the road-works mandate. Prepared by a delegate, it waits for the member's approval: it binds the realm to an outside party at once |

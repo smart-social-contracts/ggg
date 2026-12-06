@@ -56,7 +56,7 @@ supervisor, and the grantor when delegated (I-ALL-7).
 | `codex_install`, `codex_uninstall` | `codex.install`, `codex.uninstall` | governed, delegable | Install agora 1.5.0 → realm-wide vote |
 | `codex_revert` (the codex the active one replaced, or any earlier one by its checksum) | `codex.revert` | governed, delegable | Revert to 1.4.2 when 1.5.0 misbehaves; to 1.3.0, by its checksum, when 1.4.2 does too |
 | `codex_activate` (the pending codex, by checksum) | `codex.install` | governed, delegable | Activate the pending 1.5.0 on 1 Jan |
-| `codex_status` (the active checksum, health and the signing policy; earlier checksums a page at a time) | `realm.data_view` | read, delegable | `sha256:4be1…`, healthy; agents may hold `bid.evaluate` |
+| `codex_status` (the active checksum, health and the signing policy; earlier checksums a page at a time: which laws the realm runs, for anyone, signed in or not) | — (public) | read, delegable | `sha256:4be1…`, healthy; agents may hold `bid.evaluate` |
 | `legislation_release_publish` | `legislation.publish` | governed, delegable | CV publishes 1.1.0: its chapters' checksums, its calendar's, the commit, in force from 1 Jan 2027 |
 | `legislation_releases` (the published record, a page at a time), `legislation_chapter` (the bytes of a chapter, by checksum) | — (public) | read | CV's record: Spain's 2.4.0 as CV installed it, then CV's own 1.0.0 and 1.1.0 |
 | `notification_list` (one recipient a page at a time) | `self.data_view` | read, delegable | Alice's notifications, then Civil Registry's. Under a grant, the grantor's own; an office's only under that office's group |
