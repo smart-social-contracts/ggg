@@ -1058,6 +1058,9 @@ type Realm = record {
   languages : vec text;
   // Its members; on a capital, with its quarters' as they last reported.
   member_count : nat;
+  // True: the registries that list the realm keep it off their public directory and map. It is not private: anyone
+  // with its address still reaches it. Absent from a realm that does not keep the setting.
+  unlisted : opt bool;
 };
 
 type Cycle = record { name : text; every : Duration };
@@ -2397,6 +2400,9 @@ type RealmConfigureArgs = record {
   languages : opt vec text;
   // An IANA name; any other text is InvalidArgument.
   timezone : opt text;
+  // Keep the realm off, or put it back on, the public directory of the registries that list it (Realm.unlisted).
+  // A quarter has no listing of its own and refuses it.
+  unlisted : opt bool;
 };
 type BrandingArgs = record { logo_url : opt text; background_image_url : opt text };
 type TokensArgs = record {
