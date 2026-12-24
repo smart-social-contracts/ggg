@@ -80,6 +80,8 @@ type User = record {
   private_data : opt blob;
 };
 
+// A suspended member keeps what concerns only themselves, and until reinstated holds none of the powers of their
+// profiles and seats and does not vote.
 type MemberStatus = variant { Active; Inactive; Suspended; Banned };
 
 type Member = record {

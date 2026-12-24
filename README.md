@@ -261,7 +261,7 @@ The codex names its subject matters; to GGG they are opaque text. A subject matt
 
 ## Permissioning
 
-Most operations need a permission, such as `attribute.review`. A member holds one directly, through their department, or through a **profile**: a named set of permissions, which a seat can carry. A missing permission gives a `Forbidden` error that can name it. Some reads need none: anyone, signed in or not, reads a realm's proposals with their tallies and the links between them, which codex it runs, and its legislation. Who voted how on a proposal is for its members, with `realm.data_view`. Holding a permission is not always enough, because the realm's rules may still require a vote. An **agent**, such as an AI assistant, may hold a seat only with a supervisor who holds a non-agent seat in the same body (I-ORG-3), and never signs an act of office, such as a verdict or an entitlement decision (I-ORG-4). A **banned** member can only read (I-ID-4). Nobody decides a matter that concerns them: an official never reviews their own identity, a judge never hears their own dispute, and a treasurer never pays themselves (I-ALL-3).
+Most operations need a permission, such as `attribute.review`. A member holds one directly, through their department, or through a **profile**: a named set of permissions, which a seat can carry. A missing permission gives a `Forbidden` error that can name it. Some reads need none: anyone, signed in or not, reads a realm's proposals with their tallies and the links between them, which codex it runs, and its legislation. Who voted how on a proposal is for its members, with `realm.data_view`. Holding a permission is not always enough, because the realm's rules may still require a vote. An **agent**, such as an AI assistant, may hold a seat only with a supervisor who holds a non-agent seat in the same body (I-ORG-3), and never signs an act of office, such as a verdict or an entitlement decision (I-ORG-4). A **banned** member can only read (I-ID-4). A **suspended** member keeps what concerns only themselves, and until reinstated holds none of the powers of their profiles and seats and does not vote (I-ID-15). Nobody decides a matter that concerns them: an official never reviews their own identity, a judge never hears their own dispute, and a treasurer never pays themselves (I-ALL-3).
 
 ## Private content
 
@@ -343,6 +343,7 @@ Each rule has a number, such as I-GOV-3, and keeps it for good. A number is neve
 - **I-ID-12:** Launch ends the `setup` group of every grant, and a grant left with no group ends. Only the founder launches, never under a grant.
 - **I-ID-13:** No delegate votes on a proposal that it, or another delegate of the same member, filed or prepared under a grant. The member votes on it as usual.
 - **I-ID-14:** A proposal filed under a grant runs once accepted, even after the grant expires, but only if the grant still covers the call and the member has not revoked it.
+- **I-ID-15:** A suspended member keeps what concerns only themselves, and until reinstated holds none of the powers of their profiles and seats and does not vote.
 
 **2. Departments and organizations**
 - **I-ORG-1:** A member holds a department's permissions only through a seat in it, or through a seat in a department it has granted authority to.
