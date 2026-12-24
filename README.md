@@ -40,9 +40,9 @@ That is why a GOS has two parts:
 
 | | Core: the same for everyone, so GGG says it | Codex: each realm chooses, so GGG does not say it |
 |---|---|---|
-| Votes | A member votes once, in their own name. Every vote is recorded. An accepted action runs once, exactly as voted. | The majority, the quorum, ties, vetoes, a second vote, a second chamber, when a vote ends |
+| Votes | A member votes once, in their own name. Every vote is recorded, and none changes after the end. The rule stays the one the vote opened with. An accepted action runs once, exactly as voted. | The majority, the quorum, ties, vetoes, a second vote, a second chamber, when a vote ends |
 | Who decides | The permission is checked on every call. What the [root department](#rules) may do (I-ORG-14 to I-ORG-19). | Which body decides what, who appoints whom, who may stop a decision |
-| Money | The ledger adds up. A payment is made once. | What a budget, a fiscal year, a mandate or a contract allows |
+| Money | The ledger adds up. A payment is made once. What was adopted or closed is replaced by a new record, never edited. | What a budget, a fiscal year, a mandate or a contract allows |
 | Justice and services | Cases, verdicts, entitlements, tenders and credentials are recorded. A sealed bid stays sealed. | Who judges, where an appeal goes, when a penalty applies, who wins a tender, who may issue a credential |
 | Running the software | How a codex is installed and what it may touch, the audit log, encryption | Nothing |
 
@@ -328,7 +328,7 @@ flowchart TD
 
 Everything happens through **operations**, the methods of `ggg.did`, named noun then verb, such as `ggg_proposal_vote` or `ggg_budget_draft`. Reads never change anything. An operation either succeeds or returns an error, and a refusal can name the permission that was missing.
 
-**Decisions.** When the realm's rules reserve a change for a decision, the operation files a **proposal** instead of making the change. The members entitled to vote, in the whole realm or in one department, decide it under the codex's voting rule, fixed when voting opens. In an Indian village assembly, for example, every adult in the village takes part. An accepted proposal takes effect at once, or on a date set when it was filed (I-GOV-5).
+**Decisions.** When the realm's rules reserve a change for a decision, the operation files a **proposal** instead of making the change. The members entitled to vote, in the whole realm or in one department, decide it under the codex's voting rule, fixed when voting opens (I-GOV-3). In an Indian village assembly, for example, every adult in the village takes part. An accepted proposal takes effect at once, or on a date set when it was filed (I-GOV-5).
 
 **Delegation.** A member can let a delegate act for them, limited to chosen groups of operations and to a period. Some operations still wait for the member's own approval each time. [`delegation.json`](delegation.json) lists the groups a grant can name and puts every operation in a tier: it runs at once under a grant, asks the member each time, only the member or the founder can do it, or it needs no grant.
 
@@ -397,18 +397,25 @@ Each rule has a number, such as I-GOV-1, and keeps it for good. A number is neve
 **3. Governance**
 - **I-GOV-1:** An accepted proposal carries out exactly the action voted on, and only once.
 - **I-GOV-2:** A vote counts only from a member entitled to vote when the vote opened and still entitled when they vote.
+- **I-GOV-3:** The rule of a vote, its casting vote included, is fixed when the vote opens and never moves. So is a federal vote's. Which rule it is, the codex says.
 - **I-GOV-5:** A proposal's action takes effect on acceptance, or at its `effective_at`, which lies after the filing, is fixed at creation and never moves.
 - **I-GOV-6:** An accepted proposal with an action and an `effective_at` still ahead is `ExecutionScheduled` and runs then, not before. A motion has nothing to run and stays `Accepted`.
+- **I-GOV-7:** Once a vote has ended, no vote is cast or changed. When it ends, the codex says.
 - **I-GOV-9:** A proposal's action and links are fixed when it is filed. To change it, its proposer withdraws it and files a new one that replaces it.
 - **I-GOV-10:** A proposal has at most 16 links, each naming an existing proposal once. It replaces only a withdrawn proposal filed for the same member, which no other proposal replaces yet.
 - **I-GOV-11:** The other side of every link is readable: `ggg_proposal_get` names the proposal that replaces this one, and `ggg_proposal_linked_from` lists every proposal that links to it.
 - **I-GOV-12:** A GOS runs an accepted action at `ggg_proposal_finalize`, at `ggg_proposal_execute`, or by itself when the vote ends. Whichever it does, the action runs once.
 - **I-GOV-15:** A proposal has at most 16 tags, each 1 to 64 code points, compared exactly and never normalised. Its tags change only while it is a draft, and are not voted on.
+- **I-GOV-16:** Every amendment of a contract is kept, never edited or removed.
 - **I-GOV-21:** A proposal whose vote ends after its `effective_at` is `Expired`, whatever was decided, and never runs.
+- **I-GOV-24:** A contract's split names each fiscal period once, at most 64 of them, and its amounts add up to the contract's value.
 
 **4. Finance**
 - **I-FIN-1:** In every transaction of the ledger, the debits equal the credits.
+- **I-FIN-2:** Money leaves a fund only by a transfer or by a quarter's sweep. Who decides it, the codex says.
 - **I-FIN-3:** An invoice is `Paid` only when the token's ledger shows its amount in the account it is paid into.
+- **I-FIN-4:** An adopted budget line, allocation rule or tax policy never changes. A change adopts a new one that replaces it.
+- **I-FIN-5:** A closed fiscal period takes no new ledger entries. A correction goes into a new report that supersedes the earlier one.
 - **I-FIN-6:** The realm never moves a member's own money, except by `ggg_token_force_transfer` under a court order, on a token the realm issues.
 - **I-FIN-7:** An invoice has at least one item, its items sum to its amount, which is never negative, and an item is added only to a `Pending` invoice.
 - **I-FIN-8:** `Treasury.debt_outstanding` is the sum of the active loans' `outstanding`, and a repayment never exceeds a loan's.
@@ -430,7 +437,7 @@ Each rule has a number, such as I-GOV-1, and keeps it for good. A number is neve
 - **I-FED-3:** Every quarter runs its realm's codex. A quarter not ready when the codex switches is `NonCompliant` until it installs it.
 - **I-FED-4:** A capital takes a quarter's calls only from a registered quarter.
 - **I-FED-5:** A quarter records at most one sweep per rule and treasury epoch, and every attempt sends the same ledger transfer, so its money moves at most once.
-- **I-FED-6:** A sweep with no answer within the ledger's deduplication window is `NeedsCheck` and is never sent again. A decision of the swept fund's owner settles it.
+- **I-FED-6:** A sweep with no answer within the ledger's deduplication window is `NeedsCheck` and is never sent again. A decision of the realm settles it.
 - **I-FED-7:** A sweep is booked exactly once on each side, both naming it and keeping its block. The capital books only a `Sent` sweep that a registered quarter reports.
 - **I-NEST-1:** A link between realms is active once both sides have voted, or the follower alone when the source runs no realm. Either side ends it by its own vote.
 - **I-NEST-2:** A realm never takes legislation from itself, directly or through other realms. Both votes check it, and a realm that cannot be read fails the check.

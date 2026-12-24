@@ -395,7 +395,8 @@ type Contract = record {
   status : ContractStatus;
   starts_at : opt Date;
   ends_at : opt Date;
-  // How `value` is spread over fiscal periods; empty when it is not spread.
+  // How `value` is spread over fiscal periods, each named once, adding up to it; empty when it is not
+  // spread.
   split : vec PeriodAmount;
   // The lot of the tender it was awarded under, when the tender has lots.
   lot : opt text;
@@ -2067,7 +2068,7 @@ type PenaltyTerms = record {
 };
 type VerdictDraftArgs = record { case : text; decision : text; reasoning_ref : opt text; penalties : vec PenaltyTerms };
 type VerdictContractArgs = record { verdict : text; contract : text };
-// New penalties replace them all. Changing an issued verdict restarts its appeal window.
+// New penalties replace them all. What changing an issued verdict does to its appeal is the codex's.
 type VerdictTermsArgs = record {
   verdict : text;
   decision : opt text;
@@ -2108,7 +2109,8 @@ type TenderDetail = record { tender : Tender; bids : vec Bid; next : opt text };
 // A lot of a tender being created.
 type LotArgs = record { id : text; title : text; estimated_value : opt Money };
 
-// Weights add up to 100 000 000 (100 %). `lots` is absent or empty for a tender that is not divided.
+// Weights add up to 100 000 000 (100 %). `lots` is absent or empty for a tender that is not divided,
+// and holds at most 64.
 type TenderCreateArgs = record {
   requester : text;
   title : text;
