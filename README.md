@@ -261,7 +261,7 @@ The codex names its subject matters; to GGG they are opaque text. A subject matt
 
 ## Permissioning
 
-Most operations need a permission, such as `attribute.review`. A member holds one directly, through their department, or through a **profile**: a named set of permissions, which a seat can carry. A missing permission gives a `Forbidden` error that can name it. Some reads need none: anyone, signed in or not, reads a realm's proposals with their tallies and the links between them, which codex it runs, and its legislation. Who voted how on a proposal is for its members, with `realm.data_view`. Holding a permission is not always enough, because the realm's rules may still require a vote. An **agent**, such as an AI assistant, may hold a seat only with a supervisor who holds a non-agent seat in the same body (I-ORG-3), and never signs an act of office, such as a verdict or an entitlement decision (I-ORG-4). A **banned** member can only read (I-ID-4). A **suspended** member keeps what concerns only themselves, and until reinstated holds none of the powers of their profiles and seats and does not vote (I-ID-15). Nobody decides a matter that concerns them: an official never reviews their own identity, a judge never hears their own dispute, and a treasurer never pays themselves (I-ALL-3).
+Most operations need a permission, such as `attribute.review`. A member holds one directly, through their department, or through a **profile**: a named set of permissions, which a seat can carry. A missing permission gives a `Forbidden` error that can name it. Some reads need none: anyone, signed in or not, reads a realm's proposals with their tallies and the links between them, which codex it runs, and its legislation. Who voted how on a proposal is for its members, with `realm.data_view`. Holding a permission is not always enough, because the realm's rules may still require a vote. An **agent**, such as an AI assistant, may hold a seat only with a supervisor who holds a non-agent seat in the same body (I-ORG-3), and never signs an act of office, such as a verdict or an entitlement decision (I-ORG-4). A **banned** member can only read public data and their own records (I-ID-4). A **suspended** member keeps what concerns only themselves, and until reinstated holds none of the powers of their profiles and seats and does not vote (I-ID-15). Nobody decides a matter that concerns them: an official never reviews their own identity, a judge never hears their own dispute, and a treasurer never pays themselves (I-ALL-3).
 
 ## Private content
 
@@ -333,7 +333,7 @@ Each rule has a number, such as I-GOV-3, and keeps it for good. A number is neve
 - **I-ID-1:** A user is the principal that signs their calls. Nobody acts for another user except under a grant.
 - **I-ID-2:** An invite gives at most the profile, department and position it names, at most `max_uses` times, and never once it has expired or been revoked.
 - **I-ID-3:** Nobody gives anyone a profile that holds a permission they do not hold themselves.
-- **I-ID-4:** A banned member can only read.
+- **I-ID-4:** A banned member can only read public data and their own records.
 - **I-ID-5:** A user's private data is read only by them and by those they share it with.
 - **I-ID-6:** A grant covers an operation only if it names the operation's group and the grantor could make the call at that moment. It lasts at most what `delegation.json` allows its groups.
 - **I-ID-7:** A delegate acts only between the grant's start and its expiry, and only while the grant is active.
@@ -439,7 +439,7 @@ Each rule has a number, such as I-GOV-3, and keeps it for good. A number is neve
 
 **10. Codex, notifications and audit**
 - **I-EXT-2:** A codex does only what its manifest declares.
-- **I-EXT-3:** A codex is installed only if the realm's trust policy accepts it, or a decision of the realm names its checksum.
+- **I-EXT-3:** A codex is installed only if the realm's trust policy accepts it, or a decision of the realm names its checksum. During setup the founder's own approval counts as that decision.
 - **I-EXT-4:** The audit log is append-only: no event is edited or deleted. Old events may move to archives, which still answer `ggg_events`.
 - **I-EXT-5:** A task runs with the authority of whoever scheduled it, never as the realm's controller, under the rules in force when it runs. A refused task ends `Failed` and changes nothing.
 - **I-EXT-6:** The realm takes an outside body's word only through someone who enters it: a dispatch is confirmed, and a report entered, by someone who holds that permission.

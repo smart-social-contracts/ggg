@@ -2273,6 +2273,9 @@ type MemberRealmPage = record { items : vec MemberRealm; next : opt text };
 
 // Domain 10: Codex, notifications and audit
 
+// Fixed by GGG: `agents` and `delegable` are empty and `supervision` is Required. An agent never signs an act of
+// office and always has a supervisor (I-ORG-3, I-ORG-4), and every act of office waits for the official's own
+// approval (delegation.json). The record stays so that callers built for it keep working.
 type SigningPolicy = record {
   agents : vec text;
   delegable : vec text;
