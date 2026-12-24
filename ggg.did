@@ -2306,7 +2306,8 @@ type EventPage = record { items : vec Event; next : opt text; archives : vec Eve
 
 type CodexSource = variant {
   Package : record { manifest : Value; source : text };
-  Registry : record { codex : text; version : text };
+  // With `checksum` ("sha256:<hex>"), the install runs only if the codex's files have that checksum.
+  Registry : record { codex : text; version : text; checksum : opt text };
   // A release of a layer, found in the record of one of the realm's active sync sources.
   Release : record { source : text; version : text };
 };

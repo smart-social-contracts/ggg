@@ -438,10 +438,11 @@ Each rule has a number, such as I-GOV-3, and keeps it for good. A number is neve
 
 **10. Codex, notifications and audit**
 - **I-EXT-2:** A codex does only what its manifest declares.
-- **I-EXT-3:** A codex is installed only if the realm's trust policy accepts it.
+- **I-EXT-3:** A codex is installed only if the realm's trust policy accepts it, or a decision of the realm names its checksum.
 - **I-EXT-4:** The audit log is append-only: no event is edited or deleted. Old events may move to archives, which still answer `ggg_events`.
 - **I-EXT-5:** A task runs with the authority of whoever scheduled it, never as the realm's controller, under the rules in force when it runs. A refused task ends `Failed` and changes nothing.
 - **I-EXT-6:** The realm takes an outside body's word only through someone who enters it: a dispatch is confirmed, and a report entered, by someone who holds that permission.
+- **I-EXT-7:** An install from a registry that names a checksum runs only if the codex's files have that checksum.
 
 **11. Realm setup**
 - **I-ADM-1:** Only the host calls `ggg_host_install` and `ggg_host_infrastructure`, and only during setup. `ggg_host_install` runs once.
