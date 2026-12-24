@@ -295,7 +295,7 @@ flowchart TD
 
 Everything happens through **operations**, the methods of `ggg.did`, named noun then verb, such as `ggg_proposal_vote` or `ggg_budget_draft`. Reads never change anything. An operation either succeeds or returns an error, and a refusal can name the permission that was missing.
 
-**Decisions.** When the realm's rules reserve a change for a decision, the operation files a **proposal** instead of making the change. The members entitled to vote, in the whole realm or in one department, decide it under a threshold and quorum fixed when voting opens (I-GOV-3). In an Indian village assembly, for example, every adult in the village takes part. An accepted proposal takes effect at once, or on a date set when it was filed (I-GOV-5).
+**Decisions.** When the realm's rules reserve a change for a decision, the operation files a **proposal** instead of making the change. The members entitled to vote, in the whole realm or in one department, decide it under a threshold and quorum fixed when voting opens (I-GOV-3). In an Indian village assembly, for example, every adult in the village takes part. An accepted proposal takes effect at once, or on a date set when it was filed (I-GOV-5). Filling a seat, by an appointment or by an invite that carries it, is the decision of the seat's department (I-ORG-13).
 
 **Delegation.** A member can let a delegate act for them, limited to chosen groups of operations and to a period. Some operations still wait for the member's own approval each time. [`delegation.json`](delegation.json) lists the groups a grant can name and puts every operation in a tier: it runs at once under a grant, asks the member each time, only the member or the founder can do it, or it needs no grant.
 
@@ -358,6 +358,7 @@ Each rule has a number, such as I-GOV-3, and keeps it for good. A number is neve
 - **I-ORG-10:** A change is the decision of the department that owns what it changes, such as a fund, a seat or a contract, and otherwise of the root.
 - **I-ORG-11:** Creating or deleting a department is the decision of its parent. Moving it is the decision of the lowest department that is, or is above, both its old and its new parent.
 - **I-ORG-12:** A change to members, profiles or roles is the decision of the department its call names, which must hold the permission, or of the root when it names none.
+- **I-ORG-13:** Filling a seat, by an appointment or by an invite that carries it, is the decision of the seat's department.
 
 **3. Governance**
 - **I-GOV-1:** An accepted proposal carries out exactly the action voted on, and only once.
