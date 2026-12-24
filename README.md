@@ -41,7 +41,7 @@ That is why a GOS has two parts:
 | | Core: the same for everyone, so GGG says it | Codex: each realm chooses, so GGG does not say it |
 |---|---|---|
 | Votes | A member votes once, in their own name. Every vote is recorded, and none changes after the end. The rule stays the one the vote opened with. An accepted action runs once, exactly as voted. | The majority, the quorum, ties, vetoes, a second vote, a second chamber, when a vote ends |
-| Who decides | The permission is checked on every call. What the [root department](#rules) may do (I-ORG-14 to I-ORG-19). | Which body decides what, who appoints whom, who may stop a decision |
+| Who decides | The permission is checked on every call. What the [root department](#rules) may do (I-ORG-14 to I-ORG-19). | Which body decides what, who appoints whom, who may stop a decision, whether anyone may decide a matter that concerns them |
 | Money | The ledger adds up. A payment is made once. What was adopted or closed is replaced by a new record, never edited. | What a budget, a fiscal year, a mandate or a contract allows |
 | Justice and services | Cases, verdicts, entitlements, tenders and credentials are recorded. A sealed bid stays sealed. | Who judges, where an appeal goes, when a penalty applies, who wins a tender, who may issue a credential |
 | Running the software | How a codex is installed and what it may touch, the audit log, encryption | Nothing |
@@ -294,7 +294,7 @@ The codex names its subject matters; to GGG they are opaque text. A subject matt
 
 ## Permissioning
 
-Most operations need a permission, such as `attribute.review`. A member holds one directly, through their department, or through a **profile**: a named set of permissions, which a seat can carry. A missing permission gives a `Forbidden` error that can name it. Some reads need none: anyone, signed in or not, reads a realm's proposals with their tallies and the links between them, which codex it runs, and its legislation. Who voted how on a proposal is for its members, with `realm.data_view`. Holding a permission is not always enough, because the realm's rules may still require a vote. An **agent**, such as an AI assistant, may hold a seat only with a supervisor who holds a non-agent seat in the same body (I-ORG-3), and never signs an act of office, such as a verdict or an entitlement decision (I-ORG-4). A **banned** member can only read public data and their own records (I-ID-4). A **suspended** member keeps what concerns only themselves, and until reinstated holds none of the powers of their profiles and seats and does not vote (I-ID-15). Nobody decides a matter that concerns them: an official never reviews their own identity, a judge never hears their own dispute, and a treasurer never pays themselves (I-ALL-3).
+Most operations need a permission, such as `attribute.review`. A member holds one directly, through their department, or through a **profile**: a named set of permissions, which a seat can carry. A missing permission gives a `Forbidden` error that can name it. Some reads need none: anyone, signed in or not, reads a realm's proposals with their tallies and the links between them, which codex it runs, and its legislation. Who voted how on a proposal is for its members, with `realm.data_view`. Holding a permission is not always enough, because the realm's rules may still require a vote. An **agent**, such as an AI assistant, may hold a seat only with a supervisor who holds a non-agent seat in the same body (I-ORG-3), and never signs an act of office, such as a verdict or an entitlement decision (I-ORG-4). A **banned** member can only read public data and their own records (I-ID-4). A **suspended** member keeps what concerns only themselves, and until reinstated holds none of the powers of their profiles and seats and does not vote (I-ID-15).
 
 ## Private content
 
@@ -356,7 +356,6 @@ Each rule has a number, such as I-GOV-1, and keeps it for good. A number is neve
 **Every domain**
 - **I-ALL-1:** Every operation checks its permission and these rules in the same way, whoever calls it: a member, a delegate, an agent, the codex, a task or an accepted proposal.
 - **I-ALL-2:** No vote, codex or anything a GOS adds weakens one of these rules. Legislation may add rules of its own.
-- **I-ALL-3:** Nobody decides a matter that concerns them, such as one they filed, one filed for them, or one in which a body where they hold a seat is a party.
 - **I-ALL-4:** Every change is recorded as an event: what was done, by whom, for whom and under which grant.
 - **I-ALL-5:** Personal data never appears in clear in public records, in a token's metadata or in the audit log. A request or message that carries personal data refers to an encrypted document.
 - **I-ALL-6:** An operation that fails changes nothing.
