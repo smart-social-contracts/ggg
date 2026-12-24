@@ -159,7 +159,7 @@ The main parts of a GOS:
 - **User:** a person or an agent, identified by an Internet Computer principal, who becomes a member by joining a realm.
 - **Permission:** the right to perform an operation, held directly or through a profile or department. Members can let a delegate act for them.
 - **Organizations:** bodies outside the realm's government, such as companies, parties, unions and associations.
-- **Departments:** the realm's own bodies, in a tree under a root department, each deciding by its own voting policy.
+- **Departments:** the realm's own bodies, in a tree under a root department, each deciding by its own voting policy. The root may decide in the place of any of them, courts included (I-ORG-14).
 - **Codex:** the realm's legislation as code inside the GOS.
 
 
@@ -351,14 +351,20 @@ Each rule has a number, such as I-GOV-3, and keeps it for good. A number is neve
 - **I-ORG-3:** An agent may hold a seat only with a supervisor who holds a non-agent seat in the same body.
 - **I-ORG-4:** An agent never signs an act of office, such as a verdict or an entitlement decision: any update in the `sign` group of `delegation.json`.
 - **I-ORG-5:** A department's policy has m at least 1 and at most n, and every veto holder holds a seat in the department.
-- **I-ORG-6:** The root department always exists and is never deleted.
+- **I-ORG-6:** The root department always exists, even with every seat empty, and is never deleted.
 - **I-ORG-7:** A department's positions and policy change only by the realm's rules, and an organization's representatives only by its admins.
 - **I-ORG-8:** Nobody acts for a suspended or dissolved organization.
 - **I-ORG-9:** An organization's `kind` is what it declares, `Other` when it gives none. The realm does not check it, so it proves nothing.
-- **I-ORG-10:** A change is the decision of the department that owns what it changes, such as a fund, a seat or a contract, and otherwise of the root.
+- **I-ORG-10:** A change is the decision of the department that owns what it changes, such as a fund, seat or contract, else of the root, which may decide it in every case.
 - **I-ORG-11:** Creating or deleting a department is the decision of its parent. Moving it is the decision of the lowest department that is, or is above, both its old and its new parent.
 - **I-ORG-12:** A change to members, profiles or roles is the decision of the department its call names, which must hold the permission, or of the root when it names none.
 - **I-ORG-13:** Filling a seat, by an appointment or by an invite that carries it, is the decision of the seat's department.
+- **I-ORG-14:** The root department may decide anything that any department may decide, courts included, and its decision stands over theirs.
+- **I-ORG-15:** The root decides only by a decision of its own, made in its seats under its policy and recorded as every decision is.
+- **I-ORG-16:** Legislation cannot take a department, or a matter, out of the root's reach.
+- **I-ORG-17:** The root may hand its powers to departments, and may leave all its own seats empty.
+- **I-ORG-18:** Nobody inherits the powers of an empty root: those it did not hand over are lost. A realm-wide vote is the members' own decision, not the root's, and goes on.
+- **I-ORG-19:** Before an act leaves no one able to act in the root's seats, the GOS warns whoever is doing it and says who could fill the root again, or that nobody could.
 
 **3. Governance**
 - **I-GOV-1:** An accepted proposal carries out exactly the action voted on, and only once.
@@ -373,14 +379,14 @@ Each rule has a number, such as I-GOV-3, and keeps it for good. A number is neve
 - **I-GOV-10:** A proposal has at most 16 links, each naming an existing proposal once. It replaces only a withdrawn proposal filed for the same member, which no other proposal replaces yet.
 - **I-GOV-11:** The other side of every link is readable: `ggg_proposal_get` names the proposal that replaces this one, and `ggg_proposal_linked_from` lists every proposal that links to it.
 - **I-GOV-12:** A GOS runs an accepted action at `ggg_proposal_finalize`, at `ggg_proposal_execute`, or by itself when the vote ends. Whichever it does, the action runs once.
-- **I-GOV-13:** A department's proposal carries only a change that is the decision of that department or of one below it, checked at filing and again when it runs. A realm-wide one carries any.
+- **I-GOV-13:** A department's proposal carries only decisions of that department or one below it, and the root's also a court's. A realm-wide one carries any. Each is checked at filing and when it runs.
 - **I-GOV-14:** Under a majority of the votes cast, a tie in a first vote that met its quorum goes to a second vote, where the casting vote decides a tie.
 - **I-GOV-15:** A proposal has at most 16 tags, each 1 to 64 code points, compared exactly and never normalised. Its tags change only while it is a draft, and are not voted on.
 - **I-GOV-16:** An amendment changes only a contract's value, split and dates. It never changes a terminated or fulfilled contract, nor sets the value below what was paid, and every amendment is kept.
 - **I-GOV-17:** A proposer may make a proposal's rule stricter than its scope's default, never weaker. A proposal that an operation files by itself takes the default, and legislation may require a stricter one.
 - **I-GOV-18:** A vacancy never makes a department's vote easier: its threshold, and under a majority of the votes cast its quorum, count over its policy's n, not the seats filled.
 - **I-GOV-19:** A tie never passes by itself: only the casting vote's yes accepts it. The casting vote is the realm's or a department head's, fixed when the vote opens.
-- **I-GOV-20:** A veto holder's no rejects a department's proposal, whatever the count.
+- **I-GOV-20:** A veto holder's no rejects their department's own proposal, whatever the count. It does not stop the root deciding in that department's place.
 - **I-GOV-21:** A proposal whose vote ends after its `effective_at` is `Expired`, whatever was decided, and never runs.
 - **I-GOV-22:** Under m of n, a department's vote also ends as soon as the threshold and the quorum are met and every veto holder has voted, none against.
 - **I-GOV-23:** A contract belongs to the executor of its mandate, else to the requester of its tender, else to the root.
@@ -413,7 +419,7 @@ Each rule has a number, such as I-GOV-3, and keeps it for good. A number is neve
 - **I-LIC-4:** An entitlement for a parcel names the parcel when applied for and keeps it. Its decision sees the parcel's zones, so legislation on a zone reaches it.
 
 **7. Justice**
-- **I-JUS-2:** Only the judges assigned to a case issue its verdict.
+- **I-JUS-2:** Only the judges assigned to a case issue its verdict, and only an appeal or a decision of the root overturns it.
 - **I-JUS-3:** An appeal goes to a court that ranks above the court that issued the verdict, by default its parent.
 - **I-JUS-4:** A penalty is carried out only once its verdict is final: no appeal is pending and the appeal window has passed.
 - **I-JUS-5:** An organization runs a court only while it holds an active entitlement to operate one.
