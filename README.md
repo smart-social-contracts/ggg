@@ -363,8 +363,8 @@ Each rule has a number, such as I-GOV-3, and keeps it for good. A number is neve
 - **I-ORG-15:** The root decides only by a decision of its own, made in its seats under its policy and recorded as every decision is.
 - **I-ORG-16:** Legislation cannot take a department, or a matter, out of the root's reach.
 - **I-ORG-17:** The root may hand its powers to departments, and may leave all its own seats empty.
-- **I-ORG-18:** Nobody inherits the powers of an empty root: those it did not hand over are lost. A realm-wide vote is the members' own decision, not the root's, and goes on.
-- **I-ORG-19:** Before an act leaves no one able to act in the root's seats, the GOS warns whoever is doing it and says who could fill the root again, or that nobody could.
+- **I-ORG-18:** Nobody inherits the powers of an empty root: those it did not hand over are lost, and a vote of all members does not take them over.
+- **I-ORG-19:** Before an act leaves no one able to act in the root's seats, the GOS warns whoever is doing it that the powers the root did not hand over will be lost, and says who could fill the root again, or that nobody could. A vote of all members cannot.
 
 **3. Governance**
 - **I-GOV-1:** An accepted proposal carries out exactly the action voted on, and only once.
@@ -379,7 +379,7 @@ Each rule has a number, such as I-GOV-3, and keeps it for good. A number is neve
 - **I-GOV-10:** A proposal has at most 16 links, each naming an existing proposal once. It replaces only a withdrawn proposal filed for the same member, which no other proposal replaces yet.
 - **I-GOV-11:** The other side of every link is readable: `ggg_proposal_get` names the proposal that replaces this one, and `ggg_proposal_linked_from` lists every proposal that links to it.
 - **I-GOV-12:** A GOS runs an accepted action at `ggg_proposal_finalize`, at `ggg_proposal_execute`, or by itself when the vote ends. Whichever it does, the action runs once.
-- **I-GOV-13:** A department's proposal carries only decisions of that department or one below it, and the root's also a court's. A realm-wide one carries any. Each is checked at filing and when it runs.
+- **I-GOV-13:** A department's proposal carries only decisions of that department or one below it, and the root's also a court's. A realm-wide one carries any but those an empty root did not hand over (I-ORG-18). Each is checked at filing and when it runs.
 - **I-GOV-14:** Under a majority of the votes cast, a tie in a first vote that met its quorum goes to a second vote, where the casting vote decides a tie.
 - **I-GOV-15:** A proposal has at most 16 tags, each 1 to 64 code points, compared exactly and never normalised. Its tags change only while it is a draft, and are not voted on.
 - **I-GOV-16:** An amendment changes only a contract's value, split and dates. It never changes a terminated or fulfilled contract, nor sets the value below what was paid, and every amendment is kept.
