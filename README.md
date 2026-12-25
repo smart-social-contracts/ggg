@@ -41,9 +41,9 @@ That is why a GOS has two parts:
 | | Core: the same for everyone, so GGG says it | Codex: each realm chooses, so GGG does not say it |
 |---|---|---|
 | Votes | A member votes once, in their own name. Every vote is recorded, and none changes after the end. The rule stays the one the vote opened with. An accepted action runs once, exactly as voted. | The majority, the quorum, ties, vetoes, a second vote, a second chamber, when a vote ends |
-| Who decides | The permission is checked on every call. What the [root department](#rules) may do (I-ORG-14 to I-ORG-19). | Which body decides what, who appoints whom, who may stop a decision, whether anyone may decide a matter that concerns them |
-| Money | The ledger adds up. A payment is made once. What was adopted or closed is replaced by a new record, never edited. | What a budget, a fiscal year, a mandate or a contract allows |
-| Justice and services | Cases, verdicts, entitlements, tenders and credentials are recorded. A sealed bid stays sealed. | Who judges, where an appeal goes, when a penalty applies, who wins a tender, who may issue a credential |
+| Who decides | The permission is checked on every call. What the [root department](#rules) may do (I-ORG-14 to I-ORG-19). | Which body decides what, who appoints whom, who may stop a decision, whether anyone may decide a matter that concerns them, whether a delegate votes on what it filed, whether an agent needs a supervisor or may sign an act of office |
+| Money | The ledger adds up. A payment is made once. What was adopted or closed is replaced by a new record, never edited. | What a budget, a fiscal year, a mandate or a contract allows, when a member's own money may be moved |
+| Justice and services | Cases, verdicts, entitlements, tenders and credentials are recorded. A sealed bid stays sealed. | Who judges, where an appeal goes, when a penalty applies, who wins a tender, who may issue a credential, whether a parcel may be shared |
 | Running the software | How a codex is installed and what it may touch, the audit log, encryption | Nothing |
 
 **The test.** Would this rule stop some community from governing itself its own way?
@@ -294,7 +294,7 @@ The codex names its subject matters; to GGG they are opaque text. A subject matt
 
 ## Permissioning
 
-Most operations need a permission, such as `attribute.review`. A member holds one directly, through their department, or through a **profile**: a named set of permissions, which a seat can carry. A missing permission gives a `Forbidden` error that can name it. Some reads need none: anyone, signed in or not, reads a realm's proposals with their tallies and the links between them, which codex it runs, and its legislation. Who voted how on a proposal is for its members, with `realm.data_view`. Holding a permission is not always enough, because the realm's rules may still require a vote. An **agent**, such as an AI assistant, may hold a seat only with a supervisor who holds a non-agent seat in the same body (I-ORG-3), and never signs an act of office, such as a verdict or an entitlement decision (I-ORG-4). A **banned** member can only read public data and their own records (I-ID-4). A **suspended** member keeps what concerns only themselves, and until reinstated holds none of the powers of their profiles and seats and does not vote (I-ID-15).
+Most operations need a permission, such as `attribute.review`. A member holds one directly, through their department, or through a **profile**: a named set of permissions, which a seat can carry. A missing permission gives a `Forbidden` error that can name it. Some reads need none: anyone, signed in or not, reads a realm's proposals with their tallies and the links between them, which codex it runs, and its legislation. Who voted how on a proposal is for its members, with `realm.data_view`. Holding a permission is not always enough, because the realm's rules may still require a vote. An **agent**, such as an AI assistant, may hold a seat too: whether it needs a supervisor, and whether it may sign an act of office, such as a verdict or an entitlement decision, is for the codex. A **banned** member can only read public data and their own records (I-ID-4). A **suspended** member keeps what concerns only themselves, and until reinstated holds none of the powers of their profiles and seats and does not vote (I-ID-15).
 
 ## Private content
 
@@ -373,15 +373,12 @@ Each rule has a number, such as I-GOV-1, and keeps it for good. A number is neve
 - **I-ID-10:** A delegate's call runs at once, asks the member each time, or is refused, as its tier in `delegation.json` says. A proposal with an action always asks.
 - **I-ID-11:** A pending action runs at most once, exactly as filed, and only on its grantor's own approval, within 24 hours of filing and while its grant still covers it.
 - **I-ID-12:** Launch ends the `setup` group of every grant, and a grant left with no group ends. Only the founder launches, never under a grant.
-- **I-ID-13:** No delegate votes on a proposal that it, or another delegate of the same member, filed or prepared under a grant. The member votes on it as usual.
 - **I-ID-14:** A proposal filed under a grant runs once accepted, even after the grant expires, but only if the grant still covers the call and the member has not revoked it.
 - **I-ID-15:** A suspended member keeps what concerns only themselves, and until reinstated holds none of the powers of their profiles and seats and does not vote.
 
 **2. Departments and organizations**
 - **I-ORG-1:** A member holds a department's permissions only through a seat in it, or through a seat in a department it has granted authority to.
 - **I-ORG-2:** A position never has more active appointments than its `headcount`.
-- **I-ORG-3:** An agent may hold a seat only with a supervisor who holds a non-agent seat in the same body.
-- **I-ORG-4:** An agent never signs an act of office, such as a verdict or an entitlement decision: any update in the `sign` group of `delegation.json`.
 - **I-ORG-6:** The root department always exists, even with every seat empty, and is never deleted.
 - **I-ORG-7:** A department's positions and policy change only by the realm's rules, and an organization's representatives only by its admins.
 - **I-ORG-8:** Nobody acts for a suspended or dissolved organization.
@@ -415,13 +412,11 @@ Each rule has a number, such as I-GOV-1, and keeps it for good. A number is neve
 - **I-FIN-3:** An invoice is `Paid` only when the token's ledger shows its amount in the account it is paid into.
 - **I-FIN-4:** An adopted budget line, allocation rule or tax policy never changes. A change adopts a new one that replaces it.
 - **I-FIN-5:** A closed fiscal period takes no new ledger entries. A correction goes into a new report that supersedes the earlier one.
-- **I-FIN-6:** The realm never moves a member's own money, except by `ggg_token_force_transfer` under a court order, on a token the realm issues.
 - **I-FIN-7:** An invoice has at least one item, its items sum to its amount, which is never negative, and an item is added only to a `Pending` invoice.
 - **I-FIN-8:** `Treasury.debt_outstanding` is the sum of the active loans' `outstanding`, and a repayment never exceeds a loan's.
 - **I-FIN-10:** A transfer with a due date is `Scheduled`: owed, with no money moved, until `ggg_transfer_pay` pays it. Its due date never moves, and only a decision cancels it.
 
 **5. Assets**
-- **I-AST-5:** A parcel has exactly one owner.
 - **I-AST-6:** A parcel lies in at most 8 zones, each one the realm defines and named once.
 
 **6. Entitlements**

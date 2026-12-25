@@ -1573,7 +1573,7 @@ type PositionEditArgs = record {
   profile : opt text;
 };
 
-// An agent needs a supervisor holding a non-agent seat in the same department or organization.
+// `supervisor` is who answers for an agent. The codex says whether an agent needs one, and who may be it.
 type AppointArgs = record { position : text; user : principal; agent : bool; supervisor : opt principal };
 type ExpelArgs = record { department : text; user : principal };
 type AuthorityGrantArgs = record { department : text; target : Ref; operations : vec text };
@@ -1864,7 +1864,7 @@ type PaymentAccountAddArgs = record {
 };
 type PaymentAccountRemoveArgs = record { account : text; organization : opt text };
 
-// By court order.
+// Moves a member's own tokens, on a token the realm issues. The codex says when that is allowed.
 type ForceTransferArgs = record { symbol : text; from : principal; to : principal; amount : Money; reason : opt text };
 type FreezeArgs = record { symbol : text; account : principal; frozen : bool; reason : opt text };
 
@@ -2262,9 +2262,9 @@ type MemberRealmPage = record { items : vec MemberRealm; next : opt text };
 
 // Domain 10: Codex, notifications and audit
 
-// Fixed by GGG: `agents` and `delegable` are empty and `supervision` is Required. An agent never signs an act of
-// office and always has a supervisor (I-ORG-3, I-ORG-4), and every act of office waits for the official's own
-// approval (delegation.json). The record stays so that callers built for it keep working.
+// What the codex says of agents: `agents` names the acts of office an agent may sign, and `supervision` says whether an
+// agent needs a supervisor to hold a seat. `delegable` is empty: every act of office waits for the official's own
+// approval (delegation.json).
 type SigningPolicy = record {
   agents : vec text;
   delegable : vec text;
