@@ -80,6 +80,8 @@ type User = record {
   private_data : opt blob;
 };
 
+// A suspended member keeps what concerns only themselves, and until reinstated holds none of the powers of their
+// profiles and seats and does not vote.
 type MemberStatus = variant { Active; Inactive; Suspended; Banned };
 
 type Member = record {
@@ -205,9 +207,9 @@ type DelegationRequest = record {
 
 // ---- Domain 2: Departments and organizations
 
-// How a department decides. `threshold_of` absent or Eligible: m of n approvals. Cast: a
-// majority of the votes cast, with `quorum` of n voting and the head's casting vote on a second tie; m
-// is not used then. Either way n is the body's size, what a vacancy never lowers.
+// What the codex reads to decide a department's votes: approvals needed (`m`), the body's size (`n`), the
+// share that must vote, who holds a veto, and what a threshold is measured against. How it counts them is
+// the codex's.
 type Policy = record { m : nat; n : nat; quorum : Ratio; veto : vec principal; threshold_of : opt ThresholdBasis };
 
 type Department = record {
@@ -218,7 +220,7 @@ type Department = record {
   kind : opt text;
   parent : opt text;
   is_root : bool;
-  // Its chair: under a policy that counts the votes cast, the casting vote on a tie in a second vote.
+  // Its chair.
   head : opt principal;
   policy : Policy;
   target_policy : opt Policy;
@@ -304,14 +306,11 @@ type ProposalResult = variant {
 type ProposalLinkKind = variant { Replaces; RelatesTo };
 type ProposalLink = record { kind : ProposalLinkKind; proposal : text };
 
-// What a threshold is measured against: the yes and no votes cast, or the eligible voters; for a
-// department, Eligible means its policy's n (`tally.seats`). Cast is weaker than Eligible: refused for
-// a department of m of n, it is the default of one whose policy counts the votes cast.
+// What a threshold is measured against: the yes and no votes cast, or the eligible voters.
 type ThresholdBasis = variant { Cast; Eligible };
 
-// `eligible`: who may vote, counted when the vote opens. `seats`: a department's policy n, what its
-// threshold is measured against under Eligible, and its quorum when its policy counts the votes cast;
-// absent for a realm-wide proposal.
+// `eligible`: who may vote, counted when the vote opens. `seats`: a department's policy n, absent for a
+// realm-wide proposal.
 type Tally = record { yes : nat; no : nat; abstain : nat; eligible : opt nat; seats : opt nat };
 
 type Proposal = record {
@@ -333,14 +332,11 @@ type Proposal = record {
   deadline : opt Timestamp;
   // When the action takes effect; absent means on acceptance. Fixed at creation, it never moves.
   effective_at : opt Timestamp;
-  // The rule that decides it, fixed when the vote opens: the yes votes exceed the threshold
-  // of the votes cast or of a realm's eligible voters, or reach it of a department's n (`tally.seats`),
-  // with the quorum met.
+  // The rule that decides it, fixed when the vote opens. The codex sets it and counts by it.
   threshold : Ratio;
   quorum : Ratio;
   threshold_of : ThresholdBasis;
-  // A member whose yes decides a tie over the votes cast, fixed when the vote opens: the realm's for a
-  // realm-wide proposal, the department's head when majority_of_cast. Never the proposer's choice.
+  // The member who holds the casting vote, if the rule has one, fixed when the vote opens.
   casting_vote : opt principal;
   tally : Tally;
   result : opt ProposalResult;
@@ -349,12 +345,9 @@ type Proposal = record {
   // each 1 to 64 code points, not padded with whitespace, without control characters, named once and
   // compared exactly, never normalised.
   tags : vec text;
-  // True when the department's policy counted the votes cast as the vote opened: the quorum
-  // counts over `tally.seats`, a tie over the votes cast gets a second vote, where the casting vote
-  // decides a tie, and under Eligible the yes votes must also be a majority of the votes
-  // cast. Absent means false.
+  // True when the department's policy counted the votes cast as the vote opened. Absent means false.
   majority_of_cast : opt bool;
-  // The count of a first vote that tied under majority_of_cast; `tally` is then the second vote's.
+  // The count of the first vote, when the codex put the proposal to a second; `tally` is then the second's.
   first_vote : opt Tally;
 };
 
@@ -428,7 +421,7 @@ type PeriodAmount = record { period : text; amount : Money };
 type ContractTerms = record { value : Money; split : vec PeriodAmount; starts_at : opt Date; ends_at : opt Date };
 
 // One amendment of a contract: its terms before and after, the proposal that carried it,
-// absent when its governing department decided directly, and when it applied.
+// absent when it was decided without a vote, and when it applied.
 type ContractAmendment = record {
   id : text;
   contract : text;
@@ -523,9 +516,8 @@ type Budget = record {
   status : BudgetStatus;
   proposal : opt text;
   // Of an adopted expense line: money set aside for a spending not yet committed, and money committed to
-  // a third party not yet charged. What is left, planned - reserved - committed - actual, is never
-  // negative. Zero on any other line. Quoted because `reserved` is a Candid keyword; on the wire it is the
-  // same field.
+  // a third party not yet charged. What is left is planned - reserved - committed - actual. Zero on any
+  // other line. Quoted because `reserved` is a Candid keyword; on the wire it is the same field.
   "reserved" : Money;
   committed : Money;
 };
@@ -616,7 +608,7 @@ type Transfer = record {
   // The budget line it is charged to, and whether it drew on that line's committed money.
   budget : opt text;
   committed : bool;
-  // The contract it pays: the payments on a contract never exceed its value.
+  // The contract it pays.
   contract : opt text;
 };
 
@@ -1042,8 +1034,8 @@ type Realm = record {
   trusted_principals : vec principal;
   require_marketplace_approval : bool;
   trusted_approvers : vec text;
-  // For realm-wide proposals. `casting_vote` is an active member whose yes decides a tie over the votes
-  // cast; set with governance_update.
+  // What the codex reads to decide realm-wide votes; set with governance_update. `casting_vote` is an
+  // active member.
   voting_threshold : Ratio;
   voting_quorum : Ratio;
   casting_vote : opt principal;
@@ -1581,7 +1573,7 @@ type PositionEditArgs = record {
   profile : opt text;
 };
 
-// An agent needs a supervisor holding a non-agent seat in the same department or organization.
+// `supervisor` is who answers for an agent. The codex says whether an agent needs one, and who may be it.
 type AppointArgs = record { position : text; user : principal; agent : bool; supervisor : opt principal };
 type ExpelArgs = record { department : text; user : principal };
 type AuthorityGrantArgs = record { department : text; target : Ref; operations : vec text };
@@ -1626,10 +1618,8 @@ type ProposalCreateArgs = record {
   department : opt text;
   kind : opt text;
   matter : opt text;
-  // Stricter than the realm's or the department's rule, never weaker (InvalidArgument): a higher threshold
-  // or quorum, or Eligible where the default is Cast. In a department that counts the votes cast,
-  // Eligible adds that the yes votes reach the threshold of n, and keeps the majority of the votes
-  // cast. The casting vote is the scope's, never the proposer's.
+  // The rule the proposer asks for, in place of its scope's. The codex says which it accepts
+  // (InvalidArgument otherwise).
   threshold : opt Ratio;
   quorum : opt Ratio;
   threshold_of : opt ThresholdBasis;
@@ -1771,7 +1761,7 @@ type TransferCreateArgs = record {
   category : opt text;
   description : opt text;
   // The contract it pays: NotFound if there is none, InvalidArgument in another symbol than the
-  // contract's, Conflict past the contract's value.
+  // contract's.
   contract : opt text;
   on_behalf_of : opt principal;
   // A date after today: the transfer is Scheduled, owed until transfer_pay pays it.
@@ -1822,8 +1812,8 @@ type BudgetListArgs = record { cursor : opt text; limit : opt nat32; fund : opt 
 type BudgetPage = record { items : vec Budget; next : opt text };
 type TransferListArgs = record { cursor : opt text; limit : opt nat32; fund : opt text; status : opt TransferStatus };
 type TransferPage = record { items : vec Transfer; next : opt text };
-// Proposes the draft lines of the period together: those of `fund`, under its owner's policy, or every
-// fund's, under the root's; they are `proposed` from the filing, by this call or by any proposal that
+// Proposes the draft lines of the period together: those of `fund`, or every fund's; they are `proposed`
+// from the filing, by this call or by any proposal that
 // carries it, the execution adopts exactly them, and a proposal that ends otherwise returns them to Draft.
 // `years` is how many periods the plan covers, when more than one. Legislation reads the totals of the
 // lines it proposes, `revenue` and `expense` (the sums of `planned` over their Revenue and Expense lines;
@@ -1852,7 +1842,7 @@ type TaxDeclareArgs = record {
 };
 type TaxDeclared = record { declaration : TaxDeclaration; invoice : opt Invoice };
 
-// `lender` is an External; the loan is in the accounting currency. Governed by the root department.
+// `lender` is an External; the loan is in the accounting currency.
 type LoanCreateArgs = record {
   lender : text;
   amount : Money;
@@ -1874,7 +1864,7 @@ type PaymentAccountAddArgs = record {
 };
 type PaymentAccountRemoveArgs = record { account : text; organization : opt text };
 
-// By court order.
+// Moves a member's own tokens, on a token the realm issues. The codex says when that is allowed.
 type ForceTransferArgs = record { symbol : text; from : principal; to : principal; amount : Money; reason : opt text };
 type FreezeArgs = record { symbol : text; account : principal; frozen : bool; reason : opt text };
 
@@ -1994,7 +1984,7 @@ type RequestListArgs = record {
   routed : opt bool;
 };
 type RequestPage = record { items : vec Request; next : opt text };
-// Sets or moves the deadline, never past `extension_limit`, which is set once (Conflict after that).
+// Sets or moves the deadline. `extension_limit` is the last day the codex lets it move to.
 type RequestSetDueArgs = record { request : text; due_at : Date; extension_limit : opt Date };
 // `decision` is the realm's word for the outcome (`granted`, `refused`, `refused_by_silence`).
 type RequestDecideArgs = record { request : text; decision : text; reply : opt text };
@@ -2078,14 +2068,14 @@ type PenaltyTerms = record {
 };
 type VerdictDraftArgs = record { case : text; decision : text; reasoning_ref : opt text; penalties : vec PenaltyTerms };
 type VerdictContractArgs = record { verdict : text; contract : text };
-// New penalties replace them all. Changing an issued verdict restarts its appeal window.
+// New penalties replace them all. What changing an issued verdict does to its appeal is the codex's.
 type VerdictTermsArgs = record {
   verdict : text;
   decision : opt text;
   reasoning_ref : opt text;
   penalties : opt vec PenaltyTerms;
 };
-// `court` defaults to the issuing court's parent, and must rank above it.
+// `court` absent: the codex names the court that hears it, such as the issuing court's parent.
 type AppealFileArgs = record { verdict : text; court : opt text; grounds_ref : opt text; on_behalf_of : opt principal };
 // Granting issues a new verdict that overturns the appealed one.
 type AppealDecideArgs = record {
@@ -2099,7 +2089,7 @@ type PenaltyExecuteArgs = record { penalty : text; due_at : opt Date };
 type EnforcementArgs = record { verdict : text; note : text };
 type EnforcementNotifyArgs = record { verdict : text; to : Ref; title : opt text; body : opt text };
 
-// `operator` is a department, or an organization holding an active entitlement to operate a court.
+// `operator` is a department or an organization.
 type CourtCreateArgs = record {
   name : text;
   operator : Ref;
@@ -2119,7 +2109,8 @@ type TenderDetail = record { tender : Tender; bids : vec Bid; next : opt text };
 // A lot of a tender being created.
 type LotArgs = record { id : text; title : text; estimated_value : opt Money };
 
-// Weights add up to 100 000 000 (100 %). `lots` is absent or empty for a tender that is not divided.
+// Weights add up to 100 000 000 (100 %). `lots` is absent or empty for a tender that is not divided,
+// and holds at most 64.
 type TenderCreateArgs = record {
   requester : text;
   title : text;
@@ -2147,8 +2138,8 @@ type BidOpening = record { bid : text; price : Money; nonce : text };
 type BidsRevealArgs = record { tender : text; openings : vec BidOpening };
 // Marks from 0 to 10 per rubric criterion; scoring again replaces the caller's marks.
 type BidScoreArgs = record { bid : text; scores : vec record { criterion : text; score : nat } };
-// `bid` defaults to the best-scored revealed bid, of the lot when there are lots; a lower-scored one needs a
-// justification, and a named one must be a bid of the lot (InvalidArgument). `lot` is required when the
+// `bid` absent: the codex names the winner, such as the best-scored revealed bid. A named one must be a bid
+// of the lot (InvalidArgument), and `justification` is the reason for choosing it. `lot` is required when the
 // tender has lots and refused when it has none.
 type TenderAwardArgs = record { tender : text; bid : opt text; justification : opt text; lot : opt text };
 // Leaves a lot with no award, for lack of a bid or of an acceptable one.
@@ -2271,6 +2262,9 @@ type MemberRealmPage = record { items : vec MemberRealm; next : opt text };
 
 // Domain 10: Codex, notifications and audit
 
+// What the codex says of agents: `agents` names the acts of office an agent may sign, and `supervision` says whether an
+// agent needs a supervisor to hold a seat. `delegable` is empty: every act of office waits for the official's own
+// approval (delegation.json).
 type SigningPolicy = record {
   agents : vec text;
   delegable : vec text;
@@ -2304,7 +2298,8 @@ type EventPage = record { items : vec Event; next : opt text; archives : vec Eve
 
 type CodexSource = variant {
   Package : record { manifest : Value; source : text };
-  Registry : record { codex : text; version : text };
+  // With `checksum` ("sha256:<hex>"), the install runs only if the codex's files have that checksum.
+  Registry : record { codex : text; version : text; checksum : opt text };
   // A release of a layer, found in the record of one of the realm's active sync sources.
   Release : record { source : text; version : text };
 };
@@ -2596,8 +2591,7 @@ service : {
   ggg_proposal_open : (text) -> (variant { Ok : Proposal; Err : GggError });
   ggg_proposal_finalize : (text) -> (variant { Ok : Proposal; Err : GggError });
   ggg_proposal_execute : (text) -> (variant { Ok : Proposal; Err : GggError });
-  // Ends a proposal whose execution is scheduled, as Withdrawn. Governed by the department the
-  // proposal is scoped to, the root for a realm-wide one. Done carries no id.
+  // Ends a proposal whose execution is scheduled, as Withdrawn. Done carries no id.
   ggg_proposal_stop : (text) -> (variant { Ok : Governed; Err : GggError });
   ggg_mandate_create : (MandateCreateArgs) -> (variant { Ok : Governed; Err : GggError });
   ggg_mandate_revoke : (MandateRevokeArgs) -> (variant { Ok : Governed; Err : GggError });

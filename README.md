@@ -29,11 +29,43 @@ In other words, GGG shall describe the most relevant entities, processes and con
 **This page is the whole specification.** [`ggg.did`](ggg.did) is the same thing in Candid, the interface description language (IDL) for the ICP, and is normative for exact types and signatures. Where this page and `ggg.did` disagree, one of them needs fixing.
 
 
+## Core and codex
+
+**The core is agnostic.** The same core has to run a direct democracy, a parliament with two chambers, a company with one owner, or a dictatorship. So it cannot prefer any of them. GGG is what the core implements, so GGG has to be agnostic too: a rule about how a realm decides, written here, would force one way of governing on every realm.
+
+That is why a GOS has two parts:
+
+- The **core** is the same in every realm. It is a set of entities and operations with no logic between them. It checks that whoever acts holds the permission.
+- The **[codex](#codex)** is each realm's own. It hands out the permissions and holds all the logic between entities. This is where a realm chooses how it is governed.
+
+| | Core: the same for everyone, so GGG says it | Codex: each realm chooses, so GGG does not say it |
+|---|---|---|
+| Votes | A member votes once, in their own name. Every vote is recorded, and none changes after the end. The rule stays the one the vote opened with. An accepted action runs once, exactly as voted. | The majority, the quorum, ties, vetoes, a second vote, a second chamber, when a vote ends |
+| Who decides | The permission is checked on every call. What the [root department](#rules) may do (I-ORG-14 to I-ORG-19). | Which body decides what, who appoints whom, who may stop a decision, whether anyone may decide a matter that concerns them, whether a delegate votes on what it filed, whether an agent needs a supervisor or may sign an act of office |
+| Money | The ledger adds up. A payment is made once. What was adopted or closed is replaced by a new record, never edited. | What a budget, a fiscal year, a mandate or a contract allows, when a member's own money may be moved |
+| Justice and services | Cases, verdicts, entitlements, tenders and credentials are recorded. A sealed bid stays sealed. | Who judges, where an appeal goes, when a penalty applies, who wins a tender, who may issue a credential, whether a parcel may be shared |
+| Running the software | How a codex is installed and what it may touch, the audit log, encryption | Nothing |
+
+**The test.** Would this rule stop some community from governing itself its own way?
+
+- **Yes:** it takes a side, so it goes in the codex. "A tie never passes" is one: a realm may want the chair to decide ties.
+- **No:** it holds under any form of government, so it may go in the core. "Nobody votes in another member's name without a grant" is one: even a dictatorship needs to know who did what.
+
+**What not to do:**
+
+- Do not write a majority, a quorum, a tie, a veto, a deadline or a budget limit into GGG or the core, not even as a sensible minimum.
+- Do not add a rule because every reference country has it. That makes it a good default for a codex, not a part of the core.
+- Do not add a rule to close a security hole or fix a bug in how votes are counted or money is spent. Fix it in the codex that counts or spends.
+- Do not name a kind of body, such as a parliament, a ministry or a court of appeal, in a rule of the core.
+- Do not move a rule out of the core without putting it in a codex: the realms that rely on it would lose it.
+
+A GOS may ship a default codex with this logic, so that a realm need not write its own. The realm can replace any part of it.
+
 ## Design rationale
 
 This part is the reasoning supporting decisions made in this standard as well as the general principles followed.
 
-**1. The model holds logic, not labels.** GGG implements logic derived from legislative texts. If something cannot be turned into logic, GGG does not cover it. A field recording what someone asserts, which no rule can check, is not governance — it is a form. **What GGG does not cover it should refuse, not record.** *Test:* Name the rule that reads the field and the decision it makes. If no rule can, the field does not belong.
+**1. The model serves logic, not labels.** GGG holds the entities and operations with which a [codex](#core-and-codex) turns legislative texts into logic. If something cannot be turned into logic, GGG does not cover it. A field recording what someone asserts, which no rule can check, is not governance — it is a form. **What GGG does not cover it should refuse, not record.** *Test:* Name the rule that reads the field and the decision it makes. If no rule can, the field does not belong.
 
 **2. Legislation describes a process; code executes one.** Legislation describes a process with the technology of its day: registers were books, notice was paper, identity was a clerk recognising a face. Separate the **obligation** (what the rule protects — binding) from the **procedure** (the means — replaceable by any means that serves the obligation at least as well). *Test:* Ask what the rule protects. If the means can change without defeating that, the means is technology, not legislation.
 
@@ -45,7 +77,7 @@ This part is the reasoning supporting decisions made in this standard as well as
 
 **6. Every rule cites the provision it comes from.** Every member of a chapter carries a reference to the part of the legislation it implements, through `legislation="..."`. Cite the provision, not the instrument: `Ley 39/2015 Art. 21.3`, never `Ley 39/2015`. Where a member implements no provision, say so, so that an empty citation means "nobody filled this in" and nothing else. *Test:* Can a reader open what the citation names and see this rule in it? A citation they must go searching from is not a reference.
 
-**7. GGG is common ground; the particular goes in a layer.** GGG holds what holds nearly everywhere; everything particular to a jurisdiction belongs in a codex layer. This rules out borrowing a jurisdiction's **structure** as well as its categories: German statutes run `Buch > Abschnitt > Titel > §`, Spanish ones `libro > título > capítulo > sección > artículo`, and the same word does not keep its rank — a Spanish `sección` sits below a `capítulo`, while a section of a UK Act is the provision itself. So GGG names the **subject**, which every jurisdiction has, and stays out of naming divisions, which none of them share. *Test:* Does the rule, field or vocabulary name a jurisdiction's statute, agency or legal categories — directly, or through values only that jurisdiction uses? Then it is a layer, not the model.
+**7. GGG is common ground; the particular goes in a layer.** GGG holds the entities and operations needed nearly everywhere; everything particular to a jurisdiction belongs in a codex layer, and so does every rule about how a realm decides, even one that all jurisdictions share. This rules out borrowing a jurisdiction's **structure** as well as its categories: German statutes run `Buch > Abschnitt > Titel > §`, Spanish ones `libro > título > capítulo > sección > artículo`, and the same word does not keep its rank — a Spanish `sección` sits below a `capítulo`, while a section of a UK Act is the provision itself. So GGG names the **subject**, which every jurisdiction has, and stays out of naming divisions, which none of them share. *Test:* Does the rule, field or vocabulary name a jurisdiction's statute, agency or legal categories — directly, or through values only that jurisdiction uses? Then it is a layer, not the model.
 
 **8. Model the fact, not the claim about the fact.** Where a rule depends on something being true of the world, hold the thing that makes it true, not a party's statement that it is. Prefer, in order: a reference to an entity the realm already holds; a recorded fact written when the thing happened, by an operation with its own permission; a claim, only where the model has decided explicitly that this is outside what it covers. *Test:* Could a rule have reached a different answer if the person had typed something else, with nothing else about the realm being different? Then it is a claim.
 
@@ -58,11 +90,12 @@ This part is the reasoning supporting decisions made in this standard as well as
 
 Before you add an entity, field, status or operation, show that:
 
-1. a rule or operation reads it (principle 9);
-2. you know what it protects (principle 2);
-3. it holds in the [reference countries](#reference-countries), not in one country only (principle 7);
-4. it records a fact, not a claim (principle 8);
-5. it cites the provision it comes from (principle 6).
+1. it belongs in the core, by the test in [Core and codex](#core-and-codex); if not, stop: it goes in a codex;
+2. a rule, an operation or a codex reads it (principle 9);
+3. you know what it protects (principle 2);
+4. it holds in the [reference countries](#reference-countries), not in one country only (principle 7);
+5. it records a fact, not a claim (principle 8);
+6. it cites the provision it comes from (principle 6).
 
 Then change `ggg.did` and this page together, in one change. If it breaks compatibility, raise the version.
 
@@ -76,7 +109,7 @@ GGG draws its examples from six countries in three groups. Each group plays a di
 | Common-law democracies | United States, United Kingdom, India | **The contrast.** A concept should work here too. If it does not, it is probably a European habit, not common ground. |
 | One-party state | China | **The stress test** for administrative machinery, such as scale, deep layers and digital services. Never for how decisions are made. |
 
-A rule belongs in GGG when it holds in the first group and in most of the second. A rule that holds in one country only belongs in a codex layer.
+An entity or operation belongs in GGG when the first group and most of the second need it. One that a single country needs belongs in a codex layer. How a realm decides belongs in the codex even when every country does it alike ([Core and codex](#core-and-codex)).
 
 
 | Country | Main divisions | Basic unit | Subdivisions | Example |
@@ -159,7 +192,7 @@ The main parts of a GOS:
 - **User:** a person or an agent, identified by an Internet Computer principal, who becomes a member by joining a realm.
 - **Permission:** the right to perform an operation, held directly or through a profile or department. Members can let a delegate act for them.
 - **Organizations:** bodies outside the realm's government, such as companies, parties, unions and associations.
-- **Departments:** the realm's own bodies, in a tree under a root department, each deciding by its own voting policy.
+- **Departments:** the realm's own bodies, in a tree under a root department, each deciding by its own voting policy. The root may decide in the place of any of them, courts included (I-ORG-14).
 - **Codex:** the realm's legislation as code inside the GOS.
 
 
@@ -191,7 +224,7 @@ flowchart TB
 
 Some realms are members of other realms. Towns form an association to run a service together (in Spain a mancomunidad, Ley 7/1985 Art. 44), each Land is a member of the Bund, and Spain and Germany are members of the EU. A realm that is a member of another is its **member realm**, and a realm with member realms is a **realm of realms**. That is a description, not a kind: a realm of realms can have its own members too, as the EU has citizens as well as member realms. A member realm keeps its own members, codex and votes. The realm it is a member of may have few members of its own, such as its officials, and still govern a great deal.
 
-- **A link both sides vote on.** A realm asks to become a member with `ggg_membership_add`, and the other realm accepts it with `ggg_member_realm_accept`. Either side ends the link by its own vote. Leaving cannot be blocked, as with a quarter's secession: it withdraws the member realm's open legs, and invoices already billed stay as they are.
+- **A link both sides vote on.** A realm asks to become a member with `ggg_membership_add`, and the other realm accepts it with `ggg_member_realm_accept`. Either side ends the link by its own vote (I-NEST-1). Leaving cannot be blocked, as with a quarter's secession: it withdraws the member realm's open legs, and invoices already billed stay as they are.
 - **Membership is not following.** A membership link is separate from a legislation link. Norway, Iceland and Liechtenstein take the EU's single-market legislation without being members of the EU. A realm's legislation may make one link a condition of the other.
 - **Votes of member realms.** A federal vote can be cast by member realms instead of quarters. Each member realm decides its leg by its own rules, through its members or a department such as its government, and reports the result with its counts. The vote's rule, fixed when it opens, says how the legs count: one per realm, weighted by population, or the members' votes added up, alone or together. The Bundesrat gives each Land three to six votes by population (Grundgesetz Art. 51(2)). The EU's qualified majority needs 55 % of the member realms, holding 65 % of the population (TEU Art. 16(4)).
 - **Direct and indirect members.** A person is a direct member of the realm they joined, and an indirect member of every realm it is a member of, and of theirs in turn. A member of València is an indirect member of the Comunitat Valenciana, EMSHI, Spain and the EU; a member of Chicago is an indirect member of Illinois and the United States. Indirect members are heard through their realm: a leg carries counts, never names, so the realm learns how many people in a member realm voted yes, not who. A person who must act in a realm itself, such as an official, joins it as a direct member.
@@ -249,7 +282,7 @@ GGG groups its entities and operations into twelve domains, numbered as in `ggg.
 
 ## Layers
 
-Legislation comes in layers. A realm can follow other realms, such as its region and its country, and add its own layer on top. A town in Catalonia, for example, follows the EU, Spain and Catalonia, and adds its own bylaws. Each source publishes releases, with the date each comes into force. A follower reports what it runs, and is non-compliant from the first release it misses. In a federation, a new codex reaches every quarter at the same moment.
+Legislation comes in layers. A realm can follow other realms, such as its region and its country, and add its own layer on top. A town in Catalonia, for example, follows the EU, Spain and Catalonia, and adds its own bylaws. Each source publishes releases, with the date each comes into force. A follower reports what it runs, and is non-compliant from the first release it misses. In a federation, a new codex reaches every quarter at the same moment (I-FED-3).
 
 **Splitting and merging.** A realm runs one codex in all its quarters, so a split makes separate realms: a group of quarters secedes and forms a realm of its own. Secession cannot be blocked, even when the capital is down. It withdraws the quarter's open federal votes on both sides, and money already swept is still booked. The leaving realm takes a new id for its own layer, because a layer's id belongs to one realm. A merge is a realm joining another realm's capital, and it takes the capital's whole codex. Who decides a split or a merge is for each realm's legislation.
 
@@ -261,21 +294,21 @@ The codex names its subject matters; to GGG they are opaque text. A subject matt
 
 ## Permissioning
 
-Most operations need a permission, such as `attribute.review`. A member holds one directly, through their department, or through a **profile**: a named set of permissions, which a seat can carry. A missing permission gives a `Forbidden` error that can name it. Some reads need none: anyone, signed in or not, reads a realm's proposals with their tallies and the links between them, which codex it runs, and its legislation. Who voted how on a proposal is for its members, with `realm.data_view`. Holding a permission is not always enough, because the realm's rules may still require a vote. An **agent**, such as an AI assistant, may hold a seat only with a supervisor who holds a non-agent seat in the same body, and never signs an act of office, such as a verdict or a licence decision. A **banned** member can only read. Nobody decides a matter that concerns them: an official never reviews their own identity, a judge never hears their own dispute, and a treasurer never pays themselves.
+Most operations need a permission, such as `attribute.review`. A member holds one directly, through their department, or through a **profile**: a named set of permissions, which a seat can carry. A missing permission gives a `Forbidden` error that can name it. Some reads need none: anyone, signed in or not, reads a realm's proposals with their tallies and the links between them, which codex it runs, and its legislation. Who voted how on a proposal is for its members, with `realm.data_view`. Holding a permission is not always enough, because the realm's rules may still require a vote. An **agent**, such as an AI assistant, may hold a seat too: whether it needs a supervisor, and whether it may sign an act of office, such as a verdict or an entitlement decision, is for the codex. A **banned** member can only read public data and their own records (I-ID-4). A **suspended** member keeps what concerns only themselves, and until reinstated holds none of the powers of their profiles and seats and does not vote (I-ID-15).
 
 ## Private content
 
 Private content, such as personal data, is kept encrypted.
 
-- **Encrypted before it arrives.** The realm stores only where the encrypted content lives, its hash, and, for each person allowed to read it, a copy of the document's key locked for that person.
-- **Sharing is an operation.** Giving someone a key needs a permission and is recorded as an event. A share can record its legal basis and purpose, and whether the data is of a special category such as health, as EU data-protection law asks.
+- **Encrypted before it arrives.** The realm stores only where the encrypted content lives, its hash, and, for each person allowed to read it, a copy of the document's key locked for that person (I-PRV-1).
+- **Sharing is an operation.** Giving someone a key needs a permission and is recorded as an event (I-PRV-2). A share can record its legal basis and purpose, and whether the data is of a special category such as health, as EU data-protection law asks.
 - **Access can end.** Keys can be revoked and a document deleted with all its keys. Revoking stops future reading only.
-- **Publishing is explicit.** A document becomes public only when published, in clear, optionally in an official journal.
-- **Records hold no secrets.** A request or message that carries personal data refers to an encrypted document. The audit log leaves out secrets such as invite codes.
+- **Publishing is explicit.** A document becomes public only when published, in clear, optionally in an official journal (I-PRV-4).
+- **Records hold no secrets.** A request or message that carries personal data refers to an encrypted document (I-ALL-5). The audit log leaves out secrets such as invite codes.
 - **A filing's details go to its department.** Its subject is in clear for whoever routes filings; its details and its messages are encrypted for the filer and the members of the department it is with, and who filed is private too when its procedure says so. When it moves on, someone who can read it shares it: the department it leaves or, for a filing routed after it was made, its filer.
-- **Sealed until opened.** Court evidence stays encrypted, and a sealed bid shows no price until revealed.
+- **Sealed until opened.** Court evidence stays encrypted, and a sealed bid shows no price until revealed (I-PRC-1).
 
-Certified attributes are the one exception: they are stored in clear, but only the person, their reviewers and the codex can read them.
+Certified attributes are the one exception: they are stored in clear, but only the person, their reviewers and the codex can read them (I-PRV-5).
 
 ## Operations
 
@@ -295,39 +328,144 @@ flowchart TD
 
 Everything happens through **operations**, the methods of `ggg.did`, named noun then verb, such as `ggg_proposal_vote` or `ggg_budget_draft`. Reads never change anything. An operation either succeeds or returns an error, and a refusal can name the permission that was missing.
 
-**Decisions.** When the realm's rules reserve a change for a decision, the operation files a **proposal** instead of making the change. The members entitled to vote, in the whole realm or in one department, decide it under a threshold and quorum fixed when voting opens. In an Indian village assembly, for example, every adult in the village takes part. An accepted proposal takes effect at once, or on a date set when it was filed.
+**Decisions.** When the realm's rules reserve a change for a decision, the operation files a **proposal** instead of making the change. The members entitled to vote, in the whole realm or in one department, decide it under the codex's voting rule, fixed when voting opens (I-GOV-3). In an Indian village assembly, for example, every adult in the village takes part. An accepted proposal takes effect at once, or on a date set when it was filed (I-GOV-5).
 
 **Delegation.** A member can let a delegate act for them, limited to chosen groups of operations and to a period. Some operations still wait for the member's own approval each time. [`delegation.json`](delegation.json) lists the groups a grant can name and puts every operation in a tier: it runs at once under a grant, asks the member each time, only the member or the founder can do it, or it needs no grant.
 
 **Legislation.** The codex attaches rules to operations. A realm can also take legislation from other realms, such as its region or its country, when both sides agree by vote, and GGG records whether it runs the latest release in force.
 
-**Records.** Every change is recorded as an **event**: what was done, by whom, for whom and under which grant. Private documents are encrypted, and only people given a key can read them.
+**Records.** Every change is recorded as an **event**: what was done, by whom, for whom and under which grant (I-ALL-4). Private documents are encrypted, and only people given a key can read them.
 
 
 
 
 ## Tasks
 
-A **task** is an operation scheduled for later, such as a status change on a set date. It runs with the authority of whoever scheduled it. Every check and rule runs again at that time, so the task follows the legislation then in force.
+A **task** is an operation scheduled for later, such as a status change on a set date. It runs with the authority of whoever scheduled it. Every check and rule runs again at that time, so the task follows the legislation then in force (I-EXT-5).
 
 ## Onboarding / status
 
-A new realm starts in **setup**: the founder named by its host configures it without votes. Launching moves it to **alpha**, and the later stages are beta, production, deprecation and terminated. After launch, every change follows the realm's rules.
+A new realm starts in **setup**: the founder named by its host configures it without votes. Launching moves it to **alpha**, and the later stages are beta, production, deprecation and terminated. After launch, every change follows the realm's rules (I-ADM-2).
 
+## Rules
 
+Every GOS keeps these rules, whatever its realm's legislation says. They protect who may act, what is recorded and the realm itself. How the realm's bodies decide and how its money and services work is not here: that is the codex's ([Core and codex](#core-and-codex)). A sentence elsewhere on this page that states a rule is followed by the rule's number.
 
+Each rule has a number, such as I-GOV-1, and keeps it for good. A number is never used again, so some are missing.
 
+**Every domain**
+- **I-ALL-1:** Every operation checks its permission and these rules in the same way, whoever calls it: a member, a delegate, an agent, the codex, a task or an accepted proposal.
+- **I-ALL-2:** No vote, codex or anything a GOS adds weakens one of these rules. Legislation may add rules of its own.
+- **I-ALL-4:** Every change is recorded as an event: what was done, by whom, for whom and under which grant.
+- **I-ALL-5:** Personal data never appears in clear in public records, in a token's metadata or in the audit log. A request or message that carries personal data refers to an encrypted document.
+- **I-ALL-6:** An operation that fails changes nothing.
+- **I-ALL-7:** An act of office records who signed it and, when a delegate prepared it, the delegate and the grant. A credential carries the same in its header.
 
+**1. Identity and membership**
+- **I-ID-1:** A user is the principal that signs their calls. Nobody acts for another user except under a grant.
+- **I-ID-2:** An invite gives at most the profile, department and position it names, at most `max_uses` times, and never once it has expired or been revoked.
+- **I-ID-3:** Nobody gives anyone a profile that holds a permission they do not hold themselves.
+- **I-ID-4:** A banned member can only read public data and their own records.
+- **I-ID-5:** A user's private data is read only by them and by those they share it with.
+- **I-ID-6:** A grant covers an operation only if it names the operation's group and the grantor could make the call at that moment. It lasts at most what `delegation.json` allows its groups.
+- **I-ID-7:** A delegate acts only between the grant's start and its expiry, and only while the grant is active.
+- **I-ID-9:** An identity or attribute counts for nothing once rejected or past its expiry date. Legislation sets what a verified one means.
+- **I-ID-10:** A delegate's call runs at once, asks the member each time, or is refused, as its tier in `delegation.json` says. A proposal with an action always asks.
+- **I-ID-11:** A pending action runs at most once, exactly as filed, and only on its grantor's own approval, within 24 hours of filing and while its grant still covers it.
+- **I-ID-12:** Launch ends the `setup` group of every grant, and a grant left with no group ends. Only the founder launches, never under a grant.
+- **I-ID-14:** A proposal filed under a grant runs once accepted, even after the grant expires, but only if the grant still covers the call and the member has not revoked it.
+- **I-ID-15:** A suspended member keeps what concerns only themselves, and until reinstated holds none of the powers of their profiles and seats and does not vote.
 
+**2. Departments and organizations**
+- **I-ORG-1:** A member holds a department's permissions only through a seat in it, or through a seat in a department it has granted authority to.
+- **I-ORG-2:** A position never has more active appointments than its `headcount`.
+- **I-ORG-6:** The root department always exists, even with every seat empty, and is never deleted.
+- **I-ORG-7:** A department's positions and policy change only by the realm's rules, and an organization's representatives only by its admins.
+- **I-ORG-8:** Nobody acts for a suspended or dissolved organization.
+- **I-ORG-9:** An organization's `kind` is what it declares, `Other` when it gives none. The realm does not check it, so it proves nothing.
+- **I-ORG-14:** The root department may decide anything that any department may decide, courts included, and its decision stands over theirs.
+- **I-ORG-15:** The root decides only by a decision of its own, made in its seats under its policy and recorded as every decision is.
+- **I-ORG-16:** Legislation cannot take a department, or a matter, out of the root's reach.
+- **I-ORG-17:** The root may hand its powers to departments, and may leave all its own seats empty.
+- **I-ORG-18:** Nobody inherits the powers of an empty root: those it did not hand over are lost, and a vote of all members does not take them over.
+- **I-ORG-19:** Before an act leaves no one able to act in the root's seats, the GOS warns whoever is doing it that the powers the root did not hand over will be lost, and says who could fill the root again, or that nobody could. A vote of all members cannot.
+
+**3. Governance**
+- **I-GOV-1:** An accepted proposal carries out exactly the action voted on, and only once.
+- **I-GOV-2:** A vote counts only from a member entitled to vote when the vote opened and still entitled when they vote.
+- **I-GOV-3:** The rule of a vote, its casting vote included, is fixed when the vote opens and never moves. So is a federal vote's. Which rule it is, the codex says.
+- **I-GOV-5:** A proposal's action takes effect on acceptance, or at its `effective_at`, which lies after the filing, is fixed at creation and never moves.
+- **I-GOV-6:** An accepted proposal with an action and an `effective_at` still ahead is `ExecutionScheduled` and runs then, not before. A motion has nothing to run and stays `Accepted`.
+- **I-GOV-7:** Once a vote has ended, no vote is cast or changed. When it ends, the codex says.
+- **I-GOV-9:** A proposal's action and links are fixed when it is filed. To change it, its proposer withdraws it and files a new one that replaces it.
+- **I-GOV-10:** A proposal has at most 16 links, each naming an existing proposal once. It replaces only a withdrawn proposal filed for the same member, which no other proposal replaces yet.
+- **I-GOV-11:** The other side of every link is readable: `ggg_proposal_get` names the proposal that replaces this one, and `ggg_proposal_linked_from` lists every proposal that links to it.
+- **I-GOV-12:** A GOS runs an accepted action at `ggg_proposal_finalize`, at `ggg_proposal_execute`, or by itself when the vote ends. Whichever it does, the action runs once.
+- **I-GOV-15:** A proposal has at most 16 tags, each 1 to 64 code points, compared exactly and never normalised. Its tags change only while it is a draft, and are not voted on.
+- **I-GOV-16:** Every amendment of a contract is kept, never edited or removed.
+- **I-GOV-21:** A proposal whose vote ends after its `effective_at` is `Expired`, whatever was decided, and never runs.
+- **I-GOV-24:** A contract's split names each fiscal period once, at most 64 of them, and its amounts add up to the contract's value.
+
+**4. Finance**
+- **I-FIN-1:** In every transaction of the ledger, the debits equal the credits.
+- **I-FIN-2:** Money leaves a fund only by a transfer or by a quarter's sweep. Who decides it, the codex says.
+- **I-FIN-3:** An invoice is `Paid` only when the token's ledger shows its amount in the account it is paid into.
+- **I-FIN-4:** An adopted budget line, allocation rule or tax policy never changes. A change adopts a new one that replaces it.
+- **I-FIN-5:** A closed fiscal period takes no new ledger entries. A correction goes into a new report that supersedes the earlier one.
+- **I-FIN-7:** An invoice has at least one item, its items sum to its amount, which is never negative, and an item is added only to a `Pending` invoice.
+- **I-FIN-8:** `Treasury.debt_outstanding` is the sum of the active loans' `outstanding`, and a repayment never exceeds a loan's.
+- **I-FIN-10:** A transfer with a due date is `Scheduled`: owed, with no money moved, until `ggg_transfer_pay` pays it. Its due date never moves, and only a decision cancels it.
+
+**5. Assets**
+- **I-AST-6:** A parcel lies in at most 8 zones, each one the realm defines and named once.
+
+**6. Entitlements**
+- **I-LIC-2:** Only an `Active` entitlement, before its expiry date, counts for anything.
+
+**8. Procurement**
+- **I-PRC-1:** A sealed bid shows no price or score to anyone, the requester included, until the bids are revealed after the tender closes.
+- **I-PRC-6:** Of a framework agreement, the realm checks only what it holds: a known holder that is not itself, and a party among the winners listed. The rest is the realm's claim.
+
+**9. Quarters and federation**
+- **I-FED-1:** A user is a member of exactly one home quarter, and a guest in the others.
+- **I-FED-3:** Every quarter runs its realm's codex. A quarter not ready when the codex switches is `NonCompliant` until it installs it.
+- **I-FED-4:** A capital takes a quarter's calls only from a registered quarter.
+- **I-FED-5:** A quarter records at most one sweep per rule and treasury epoch, and every attempt sends the same ledger transfer, so its money moves at most once.
+- **I-FED-6:** A sweep with no answer within the ledger's deduplication window is `NeedsCheck` and is never sent again. A decision of the realm settles it.
+- **I-FED-7:** A sweep is booked exactly once on each side, both naming it and keeping its block. The capital books only a `Sent` sweep that a registered quarter reports.
+- **I-NEST-1:** A link between realms is active once both sides have voted, or the follower alone when the source runs no realm. Either side ends it by its own vote.
+- **I-NEST-2:** A realm never takes legislation from itself, directly or through other realms. Both votes check it, and a realm that cannot be read fails the check.
+- **I-NEST-3:** Linked realms call each other only between their capitals. A realm takes a link's notices and reports only from the capital at its other side, and a report only over an active link.
+
+**10. Codex, notifications and audit**
+- **I-EXT-2:** A codex does only what its manifest declares.
+- **I-EXT-3:** A codex is installed only if the realm's trust policy accepts it, or a decision of the realm names its checksum. During setup the founder's own approval counts as that decision.
+- **I-EXT-4:** The audit log is append-only: no event is edited or deleted. Old events may move to archives, which still answer `ggg_events`.
+- **I-EXT-5:** A task runs with the authority of whoever scheduled it, never as the realm's controller, under the rules in force when it runs. A refused task ends `Failed` and changes nothing.
+- **I-EXT-6:** The realm takes an outside body's word only through someone who enters it: a dispatch is confirmed, and a report entered, by someone who holds that permission.
+- **I-EXT-7:** An install from a registry that names a checksum runs only if the codex's files have that checksum.
+
+**11. Realm setup**
+- **I-ADM-1:** Only the host calls `ggg_host_install` and `ggg_host_infrastructure`, and only during setup. `ggg_host_install` runs once.
+- **I-ADM-2:** During setup only the founder configures the realm, without votes. After launch, every change follows the realm's rules.
+- **I-ADM-3:** A realm upgrades only to exactly the module its hash names, and only if its trust policy accepts it.
+- **I-ADM-4:** A realm's time zone is an IANA name, `UTC` until it sets one. It never comes from legislation or from a sync source.
+
+**12. Private content**
+- **I-PRV-1:** The realm stores private content only encrypted: where it lives, its hash, and, for each person allowed to read it, a copy of its key locked for that person.
+- **I-PRV-2:** Giving or taking back a key, or seeing who holds the keys of a scope, needs a permission. Every key given is recorded as an event.
+- **I-PRV-3:** A key envelope is returned only to the principal it was locked for.
+- **I-PRV-4:** A document becomes public only when published: anyone then reads its public copy, in clear, without signing in. Without a key, nothing else of it can be read.
+- **I-PRV-5:** Certified attributes are the one exception to I-PRV-1: they are stored in clear, but only the person, their reviewers and the codex can read them.
 
 ## Examples
 
-**A democratic vote.** A town decides whether to spend more on its parks.
+**A democratic vote.** A town decides whether to spend more on its parks. Its codex says that a proposal needs a quorum and a majority of the votes cast.
 
 1. A member files a proposal with `ggg_proposal_create`. Its action calls `ggg_budget_amend` to raise the parks budget line.
-2. `ggg_proposal_open` starts the vote. Who may vote, the threshold and the quorum are fixed now.
+2. `ggg_proposal_open` starts the vote. Who may vote and the rule are fixed now.
 3. Members vote yes, no or abstain with `ggg_proposal_vote`, themselves or through a delegate.
-4. After the deadline, `ggg_proposal_finalize` counts the votes. The proposal passes if enough members voted (the quorum) and enough voted yes (the threshold).
+4. After the deadline, `ggg_proposal_finalize` counts the votes by the codex's rule. Enough members voted, and more said yes than no, so the proposal passes.
 5. `ggg_proposal_execute` amends the budget, at once or on the date set in the proposal.
 
 Every step is recorded as an event.
