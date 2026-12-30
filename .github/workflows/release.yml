@@ -42,9 +42,9 @@ jobs:
           REF: ${{ inputs.ref }}
         run: |
           set -euo pipefail
-          case "$VERSION" in
-            v*) echo "::error::give the version without the leading v (got '$VERSION')"; exit 1 ;;
-          esac
+          if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-rc[0-9]+)?$ ]]; then
+            echo "::error::give the version as X.Y.Z or X.Y.Z-rcN, without a leading v"; exit 1
+          fi
           tag="v$VERSION"
           if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
             echo "::error::$tag already exists"
@@ -60,7 +60,7 @@ jobs:
             echo "::error::$sha has no version.txt: commit the version before releasing it"
             exit 1
           fi
-          if [ "$declared" != "${VERSION%-rc[0-9]*}" ]; then
+          if [ "$declared" != "${VERSION%-rc*}" ]; then
             echo "::error::version.txt at $sha says '$declared', not '$VERSION': bump it in a commit first"
             exit 1
           fi
