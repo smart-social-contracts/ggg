@@ -469,8 +469,9 @@ type Token = record {
   // Money computed from a Ratio or a Rate is rounded to 10^(decimals - rounding) smallest units. Null: to the
   // smallest unit.
   rounding : opt nat8;
-  // False: a new invoice, payroll or scheduled transfer in this token is Conflict. What is open in it ends as before,
-  // and a transfer paid at once moves its balances out. Absent: active, as every token registered before this field.
+  // False: a new invoice, payroll, scheduled transfer, penalty or contract in this token is Conflict, and so is a
+  // higher amount of an open invoice or contract. What is open or decided in it ends as before, and a transfer paid at
+  // once moves its balances out. Absent: active, as every token registered before this field.
   active : opt bool;
 };
 
@@ -2410,8 +2411,9 @@ type RealmConfigureArgs = record {
   unlisted : opt bool;
 };
 type BrandingArgs = record { logo_url : opt text; background_image_url : opt text };
-// An accounting currency that is a registered token brings its own ledger, and keeps its decimals as in token_register.
-// An inactive token is Conflict.
+// Once the realm has launched, an accounting currency that is a registered token brings its own ledger and decimals. One
+// that is not never takes the ledger of the currency before it: Conflict until it is registered (token_register). An
+// inactive token is Conflict.
 type TokensArgs = record {
   accounting_currency : opt text;
   accounting_currency_decimals : opt nat8;
