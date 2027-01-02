@@ -241,6 +241,7 @@
     "loan_list": { "tier": "direct", "group": "see" },
     "treasury_configure": { "tier": "direct", "group": "setup", "after_launch": "admin" },
     "token_register": { "tier": "direct", "group": "setup", "after_launch": "admin" },
+    "token_set_active": { "tier": "direct", "group": "setup", "after_launch": "admin" },
     "nft_token_register": { "tier": "direct", "group": "setup", "after_launch": "admin" },
     "transfer_create": { "tier": "direct", "group": "money" },
     "transfer_revert": { "tier": "direct", "group": "money" },

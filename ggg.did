@@ -1,4 +1,4 @@
-// GGG 0.3.0: the GGG model in Candid.
+// GGG 0.3.1: the GGG model in Candid.
 // Specification: https://github.com/smart-social-contracts/ggg/blob/main/README.md
 //
 // One record per model entity, with the model's fields, and one method per model operation.
@@ -469,6 +469,10 @@ type Token = record {
   // Money computed from a Ratio or a Rate is rounded to 10^(decimals - rounding) smallest units. Null: to the
   // smallest unit.
   rounding : opt nat8;
+  // False: a new invoice, payroll, scheduled transfer, fine or restitution in this token is Conflict, and so is a
+  // higher amount of an open invoice. What is open or decided in it ends as before, and a transfer paid at once moves
+  // its balances out. Absent: active, as every token registered before this field.
+  active : opt bool;
 };
 
 type NFTToken = record {
@@ -622,13 +626,7 @@ type Transfer = record {
 
 type TradeStatus = variant { Pending; Completed; Failed };
 
-type Trade = record {
-  id : text;
-  contract : opt text;
-  leg_a : text;
-  leg_b : text;
-  status : TradeStatus;
-};
+type Trade = record { id : text; contract : opt text; leg_a : text; leg_b : text; status : TradeStatus };
 
 type PaymentAccount = record {
   id : text;
@@ -1742,6 +1740,10 @@ type TreasuryConfigureArgs = record {
   // one fund and symbol, NotFound for an `into` that is not a fund or a symbol that is not a token.
   sweep : opt vec SweepRule;
 };
+// Registers a token, or updates it. Once the realm has launched, a token keeps its ledger and its decimals, which its
+// balances, invoices and transfers are counted in: any other is Conflict. To use another ledger, a realm registers it
+// under another symbol and deactivates this token (token_set_active). A new token that is the accounting currency has
+// the decimals the realm counts in, else Conflict.
 type TokenRegisterArgs = record {
   symbol : text;
   ledger : principal;
@@ -1751,6 +1753,11 @@ type TokenRegisterArgs = record {
   // Token.rounding; more than the token's decimals is InvalidArgument.
   rounding : opt nat8;
 };
+// Deactivates a token, or activates it again (Token.active). The accounting currency is active: deactivating it is
+// Conflict until the realm has set another.
+type TokenSetActiveArgs = record { symbol : text; active : bool };
+// Registers a collection, or updates it. Once the realm has launched, a collection keeps the canister it has minted
+// in: any other is Conflict.
 type NFTTokenRegisterArgs = record {
   symbol : text;
   canister : principal;
@@ -2405,6 +2412,9 @@ type RealmConfigureArgs = record {
   unlisted : opt bool;
 };
 type BrandingArgs = record { logo_url : opt text; background_image_url : opt text };
+// Once the realm has launched, an accounting currency that is a registered token brings its own ledger and decimals. One
+// that is not never takes the ledger of the currency before it: Conflict until it is registered (token_register). An
+// inactive token is Conflict.
 type TokensArgs = record {
   accounting_currency : opt text;
   accounting_currency_decimals : opt nat8;
@@ -2615,6 +2625,7 @@ service : {
   ggg_loan_list : (LoanListArgs) -> (variant { Ok : LoanPage; Err : GggError }) query;
   ggg_treasury_configure : (TreasuryConfigureArgs) -> (variant { Ok : Governed; Err : GggError });
   ggg_token_register : (TokenRegisterArgs) -> (variant { Ok : Governed; Err : GggError });
+  ggg_token_set_active : (TokenSetActiveArgs) -> (variant { Ok : Governed; Err : GggError });
   ggg_nft_token_register : (NFTTokenRegisterArgs) -> (variant { Ok : Governed; Err : GggError });
   ggg_transfer_create : (TransferCreateArgs) -> (variant { Ok : Governed; Err : GggError });
   ggg_transfer_revert : (TransferRevertArgs) -> (variant { Ok : Governed; Err : GggError });
