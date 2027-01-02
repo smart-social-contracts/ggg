@@ -469,9 +469,9 @@ type Token = record {
   // Money computed from a Ratio or a Rate is rounded to 10^(decimals - rounding) smallest units. Null: to the
   // smallest unit.
   rounding : opt nat8;
-  // False: a new invoice, payroll, scheduled transfer, penalty or contract in this token is Conflict, and so is a
-  // higher amount of an open invoice or contract. What is open or decided in it ends as before, and a transfer paid at
-  // once moves its balances out. Absent: active, as every token registered before this field.
+  // False: a new invoice, payroll, scheduled transfer, fine or restitution in this token is Conflict, and so is a
+  // higher amount of an open invoice. What is open or decided in it ends as before, and a transfer paid at once moves
+  // its balances out. Absent: active, as every token registered before this field.
   active : opt bool;
 };
 
@@ -1742,7 +1742,8 @@ type TreasuryConfigureArgs = record {
 };
 // Registers a token, or updates it. Once the realm has launched, a token keeps its ledger and its decimals, which its
 // balances, invoices and transfers are counted in: any other is Conflict. To use another ledger, a realm registers it
-// under another symbol and deactivates this token (token_set_active).
+// under another symbol and deactivates this token (token_set_active). A new token that is the accounting currency has
+// the decimals the realm counts in, else Conflict.
 type TokenRegisterArgs = record {
   symbol : text;
   ledger : principal;
